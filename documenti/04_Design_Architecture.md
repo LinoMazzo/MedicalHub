@@ -9,6 +9,7 @@
 | Versione | Data | Autori | Descrizione delle modifiche |
 | :--- | :--- | :--- | :--- |
 | **1.0.0** | 30/11/2026 | Franchini Mattia | Prima stesura del Documento di Design (Modelling, Architecture, Design & Pattern) |
+| **1.1.0** | 30/11/2026 | Mazzoleni Lino | Aggiunta software architecture |
 
 ---
 
@@ -65,3 +66,52 @@ Il flusso include i frammenti combinati **`alt`** (slot libero vs conflitto su f
 
 ---
 
+## 3 Software Architecture
+
+### 3.1 Stile Architetturale e Architectural Views
+
+In riferimento al Capitolo 11 del testo di riferimento (Van Vliet), l'architettura di MedicalHub combina tre stili architetturali complementari:
+1. **Layered Architecture (Architettura a Strati) con Dependency Inversion:** Il sistema è decomposto fisicamente in tre progetti Maven disaccoppiati (`MED_gui` $\rightarrow$ `MED_core` $\leftarrow$ `MED_database`). Il modulo centrale `MED_core` non ha alcuna dipendenza né verso il layer di presentazione né verso il driver SQLite, grazie all'interfaccia `MedicalHubRepository` implementata da `SqliteMedicalHubRepository`.
+2. **Event-Driven / Publish-Subscribe:** Le notifiche cliniche (alert su dolore/ROM, promemoria 24h, esiti delle richieste) sono disaccoppiate tramite `DoctorAlertNotifier` e `PatientReminderNotifier` verso listener registrati a runtime (`ClinicalEventListener`).
+3. **Client-Server Locale (Web Application):** `MED_gui` integra un server HTTP/WebSocket embedded (**Eclipse Jetty 12**) con framework **Vaadin Flow**, consentendo la fruizione da browser web locale senza installazioni lato client né application server esterni.
+
+Per documentare l'architettura da più punti di vista, si presentano tre **Architectural Views**:
+
+#### A. Logical / Module View
+* **Presentation Layer (`MED_gui`):** Gestisce autenticazione di sessione (`ServiceLocator` su `VaadinSession`), routing delle viste (`MainLayout`, `LoginView`, `RegisterView`, `DashboardView`, `PlansView`, `AgendaView`, `ExercisesView`, `OperationsView`, `StaffAdminView`, `DatabaseInspectorView`), validazione UI e generazione dei PDF (`ServiceLocator.buildCertificatePdf`).
+* **Business & Domain Layer (`MED_core`):** Contiene tutte le entità di dominio, la logica delle transizioni di stato, il controllo conflitti su slot da 45 minuti, il calcolo LSI e le regole autorizzative basate sui ruoli.
+* **Data Access Layer (`MED_database`):** Incapsula la connessione SQLite (`DatabaseConnection`), l'inizializzazione/seed dello schema (`SchemaInitializer`) e i DAO JDBC transazionali (`PersonDao`, `PlanDao`, `SessionDao`, `OperationsDao`).
+
+### 3.2 Librerie Esterne Gestite via Maven
+
+Le dipendenze esterne integrate e utilizzate nei file `pom.xml` dei moduli sono:
+* **Vaadin Flow** (`com.vaadin`): framework UI web component-based lato server (`AppLayout`, `Grid`, `ComboBox`, `DateTimePicker`, `StreamResource`).
+* **Eclipse Jetty 12 EE10** (`org.eclipse.jetty.ee10`): servlet container e WebSocket server embedded (`MedicalHubApp`).
+* **SQLite JDBC Driver (`org.xerial:sqlite-jdbc`)**: driver per l'accesso al DBMS embedded `medicalhub.db`.
+* **OpenPDF (`com.github.librepdf:openpdf`, package `com.lowagie.text`)**: generazione programmatica dei certificati di idoneità sportiva in formato `.pdf` (`ServiceLocator.buildCertificatePdf`).
+* **JUnit 5 (`org.junit.jupiter`)**: framework per i test di unità e integrazione in `src/test/java` su tutti e tre i moduli.
+
+---
+
+## 4 Software Design
+
+### 4.1 Principi Object-Oriented e Costrutti Java Moderni
+
+Il design dettagliato applica sistematicamente i principi di progettazione orientata agli oggetti (Cap. 12 Van Vliet):
+* **Information Hiding & Incapsulamento:** Tutti gli attributi delle entità di dominio e dei servizi sono dichiarati `private`; le collezioni esposte verso l'esterno sono protette contro modifiche non autorizzate (es. `Collections.unmodifiableCollection(roles.values())` in `Persona.getRoles()`).
+* **Astrazione e Polimorfismo (`@Override`):** Le capacità autorizzative e i comportamenti specifici di stato sono delegati polimorficamente alle sottoclassi di `UserRole` e alle implementazioni di `RehabPlanState`, evitando strutture condizionali rigide.
+* **Immutabilità e Costrutti Java Moderni (Java 17/21):**
+  * **`record`:** Utilizzati per rappresentare oggetti valore immutabili come `Certificate` e `MedicalHubRepository.TableSnapshot`.
+  * **Stream API, Lambda e `Optional<T>`:** Utilizzati nei filtri clinici, nella ricerca del pacchetto attivo a scadenza più prossima (`min(Comparator.comparing(...))`) e nei contratti di persistenza per prevenire `NullPointerException`.
+  * **`@FunctionalInterface`:** Applicata a `ClinicalEventListener` per registrare i listener tramite *method reference* (`repository::saveNotification`).
+
+### 4.2 Design Pattern Applicati
+
+In fase di progettazione sono stati applicati quattro design pattern principali per isolare le dimensioni variabili del sistema:
+
+| Pattern | Classi Coinvolte | Problema Risolto & Beneficio |
+| :--- | :--- | :--- |
+| **Player-Role** | `Persona` (*Player*), `UserRole` (*AbstractRole*), `PatientRole`, `DoctorRole`, `PhysioRole`, `SecretaryRole`, `AdminRole` (*ConcreteRole*) | Consente a una stessa persona fisica di ricoprire uno o più ruoli dinamicamente (es. un Medico che diventa anche Paziente) senza ricorrere a gerarchie rigide o duplicazione di anagrafiche; centralizza i permessi aggregati in `Persona` e li persiste su `persons` + `person_roles`. |
+| **State** | `RehabPlan` (*Context*), `RehabPlanState` (*State*), `DraftState`, `PrescribedState`, `InProgressState`, `SuspendedState`, `CompletedState`, `ClearedState` | Incapsula le regole di transizione consentite per ciascuno stato del piano riabilitativo. Operazioni non ammesse sollevano `InvalidPlanStateException`. `SuspendedState` conserva `previousActiveStatus` per ripristinare correttamente lo stato precedente alla ripresa. |
+| **Observer** | `DoctorAlertNotifier`, `PatientReminderNotifier` (*Subject*), `ClinicalEventListener` (*Observer*) | Disaccoppia l'emissione di alert clinici (dolore NRS $\ge 7$, calo ROM, complicanze, piani fermi) e promemoria (24h prima, solleciti NRS) dal meccanismo di consegna e persistenza su tabella `notifications`. |
+| **Singleton** | `DatabaseConnection` | Garantisce un'unica istanza controllata e *thread-safe* (`synchronized`) della connessione JDBC verso `jdbc:sqlite:medicalhub.db`, abilitando `PRAGMA foreign_keys = ON` e offrendo `configureForTests(...)` per isolare la suite JUnit. |

@@ -396,8 +396,43 @@ classDiagram
 Il ciclo di vita del `RehabPlan` governa l'operatività clinica dell'intero sistema ed è implementato tramite lo **State Pattern** nel package `com.medicalhub.core.state` (`RehabPlanState` e classi concrete `DraftState`, `PrescribedState`, `InProgressState`, `SuspendedState`, `CompletedState`, `ClearedState`).
 
 Il diagramma seguente modella in modo dettagliato stati, stato composito (`Active`), pseudo-stato di storia superficiale (`H`), guardie booleane (`[...]`), azioni sulle transizioni (`/ ...`), azioni interne (`entry`/`do`) ed eventi temporali (`after`):
+```mermaid
+stateDiagram-v2
+    [*] --> Bozza
 
-<!-- INSERIRE QUI IL DIAGRAMMA MERMAID / IMMAGINE: State Machine Diagram di RehabPlan -->
+    Bozza --> Prescritto : prescriviPiano [ruolo == Medico || ruolo == Admin] /\nregistraDataStato(),\nnotificaPaziente()
+    
+    Bozza --> Annullato : annullaPiano [ruolo == Medico || ruolo == Admin] /\neliminaSeduteInCascata(),\nnotificaAnnullamento()
+
+    Prescritto --> In_corso : avviaTrattamento [ruolo == Medico || ruolo == Admin] /\nnotificaAvvioTrattamento()
+    
+    Prescritto --> Annullato : annullaPiano [ruolo == Medico || ruolo == Admin] /\neliminaSeduteInCascata(),\nnotificaAnnullamento()
+    
+    Prescritto --> Annullato : approvaRichiestaAnnullamento [richiestaPazientePresente &&\nruolo == Medico] /\neliminaSeduteInCascata()
+
+    In_corso --> Sospeso : sospendiPiano [ruolo == Medico || ruolo == Admin] /\nsalvaMotivoSospensione(),\nnotificaPaziente()
+    
+    In_corso --> Completato : completaPiano [seduteEseguite >= sedutePianificate &&\ncriteriLsiSuperati &&\n(ruolo == Medico || ruolo == Admin)] /\nregistraCompletamento(),\nnotificaPaziente()
+    
+    In_corso --> Annullato : annullaPiano [ruolo == Medico || ruolo == Admin] /\neliminaSeduteInCascata(),\nnotificaAnnullamento()
+    
+    In_corso --> Annullato : approvaRichiestaAnnullamento [richiestaPazientePresente &&\nruolo == Medico] /\neliminaSeduteInCascata()
+
+    Sospeso --> In_corso : riprendiTrattamento [ruolo == Medico || ruolo == Admin] /\nnotificaRipresa()
+    
+    Sospeso --> Annullato : annullaPiano [ruolo == Medico || ruolo == Admin] /\neliminaSeduteInCascata(),\nnotificaAnnullamento()
+    
+    Sospeso --> Annullato : approvaRichiestaAnnullamento [richiestaPazientePresente &&\nruolo == Medico] /\neliminaSeduteInCascata()
+
+    Completato --> Idoneita_rilasciata : rilascioIdoneita [criteriLsiSuperati &&\n(ruolo == Medico || ruolo == Admin)] /\ngeneraCertificatoIdoneita(),\nnotificaClearance()
+
+    Idoneita_rilasciata --> [*]
+    
+    Annullato --> [*]
+
+    state "In corso" as In_corso
+    state "Idoneità rilasciata" as Idoneita_rilasciata
+```
 
 ---
 

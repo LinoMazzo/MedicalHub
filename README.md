@@ -13,10 +13,10 @@ Progetto per il corso di **Ingegneria del Software**
 
 | Ruolo | Nome e Cognome | Matricola | Account GitHub |
 | :--- | :--- | :--- | :--- |
-| **Lead Analyst & QA Manager** | Franchini Mattia | 1099581 | [@Franchini-Mattia](https://github.com/Franchini-Mattia) |
-| **Software Architect & Modeler** | Mazzoleni Lino | 1098962 | [@LinoMazzo](https://github.com/LinoMazzo) |
-| **Lead Developer & Test Engineer** | Ghislanzoni Fabio | 1099423 | [@FabioGhislanzoni05](https://github.com/FabioGhislanzoni05) |
-| **Lead Developer & Test Engineer** | Ivasco Riccardo | 1101140 | [@riccardoivasco](https://github.com/riccardoivasco) |
+| **Project Coordinator & Core Developer** | Franchini Mattia | 1099581 | [@Franchini-Mattia](https://github.com/Franchini-Mattia) |
+| **Business Logic Developer & Requirements Analystr** | Mazzoleni Lino | 1098962 | [@LinoMazzo](https://github.com/LinoMazzo) |
+| **Configuration Manager & UI Developer** | Ghislanzoni Fabio | 1099423 | [@FabioGhislanzoni05](https://github.com/FabioGhislanzoni05) |
+| **Requirements Engineer & Database Specialist** | Ivasco Riccardo | 1101140 | [@riccardoivasco](https://github.com/riccardoivasco) |
 
 ---
 
@@ -30,7 +30,7 @@ La documentazione del progetto è organizzata secondo le linee guida ufficiali d
 * [**Documento 2: Gestione del Progetto**](./documenti/02_Project_Management.md)  
   *Contenuto:* Software Life Cycle, Configuration Management (Git Flow, branch, review), People Management e Team Organization.
 
-* [**Documento 3: Requisiti del Sistema**](./documenti/03_Requirements.md)  
+* [**Documento 3: Requisiti del Sistema**](./documenti/03_requirements.md)  
   *Contenuto:* Requirements Engineering (Standard IEEE 830, casi d'uso, requisiti funzionali e non funzionali) e Software Quality.
 
 * [**Documento 4: Architettura e Design**](./documenti/04_Design_Architecture.md)  
@@ -57,15 +57,13 @@ La struttura del repository rispetta rigorosamente la separazione tra codice e d
   * **04_Design_Architecture.md**
   * **05_Testing.md**
   * **06_Maintenance.md**
-  * **models/**: File di progetto StarUML (.mdj) ed esportazioni grafiche
+  * **models/**: File di progetto StarUML (.mdj)
+  * * **images/**: File di esportazioni grafiche
 * **codice/**: Cartella contenente il codice sorgente
-  * **medicalhub/**: Progetto Java gestito con Maven ed Eclipse
-    * **pom.xml**: Gestione delle dipendenze (JUnit 5, Log4j, ecc.)
-    * **.project**: File di configurazione Eclipse
-    * **.classpath**: File di configurazione del classpath Eclipse
-    * **src/main/java/**: Codice sorgente applicativo
-    * **src/test/java/**: Casi di test di unità JUnit
-
+  * **MED_core/**: Progetto Java core gestito con Maven ed Eclipse
+  * * **MED_gui/**: Progetto Java core gestito con Maven ed Eclipse
+  * * **MED_database/**: Progetto Java core gestito con Maven ed Eclipse
+    
 ---
 
 ## Tecnologie e Strumenti Utilizzati
@@ -75,7 +73,6 @@ La struttura del repository rispetta rigorosamente la separazione tra codice e d
 * **IDE Ufficiale:** Eclipse IDE
 * **Modellazione UML:** StarUML v5
 * **Unit Testing:** JUnit 5 (Jupiter)
-* **Logging:** Apache Log4j 2
 * **Version Control e Collaborazione:** Git e GitHub (Feature Branching, Pull Requests, Project Board)
 
 ---
@@ -86,16 +83,3 @@ La struttura del repository rispetta rigorosamente la separazione tra codice e d
 * **Java Development Kit (JDK):** Versione 17 o superiore
 * **Apache Maven:** Versione 3.8+ (oppure integrato in Eclipse)
 * **Eclipse IDE:** Versione recente con supporto Java/Maven
-
-### Importazione in Eclipse
-1. Aprire Eclipse.
-2. Cliccare su **File** e poi su **Import...**.
-3. Selezionare **Maven** e successivamente **Existing Maven Projects**.
-4. Alla voce **Root Directory** selezionare la cartella `codice/medicalhub`.
-5. Cliccare su **Finish**.
-
-### Esecuzione dei Test
-Dalla cartella `codice/medicalhub`, è possibile eseguire tutti i test unitari tramite Maven con il comando:
-
-```bash
-mvn clean test

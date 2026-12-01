@@ -58,11 +58,11 @@ La struttura del repository rispetta rigorosamente la separazione tra codice e d
   * **05_Testing.md**
   * **06_Maintenance.md**
   * **models/**: File di progetto StarUML (.mdj)
-  * * **images/**: File di esportazioni grafiche
+  * **images/**: File di esportazioni grafiche
 * **codice/**: Cartella contenente il codice sorgente
   * **MED_core/**: Progetto Java core gestito con Maven ed Eclipse
-  * * **MED_gui/**: Progetto Java core gestito con Maven ed Eclipse
-  * * **MED_database/**: Progetto Java core gestito con Maven ed Eclipse
+  * **MED_gui/**: Progetto Java core gestito con Maven ed Eclipse
+  * **MED_database/**: Progetto Java core gestito con Maven ed Eclipse
     
 ---
 

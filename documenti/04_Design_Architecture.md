@@ -43,7 +43,351 @@ Seguendo un approccio *Model-Driven Architecture* (MDA) parziale, dal Class Diag
 
 Per garantire la massima leggibilità, il Class Diagram è articolato in due viste complementari (sorgente completo: `/documenti/models/MedicalHub.mdj`).
 
+```mermaid
+classDiagram
+    direction TB
 
+    %% ========================================================
+    %% PATTERN 1: PLAYER-ROLE (com.medicalhub.core.model.identity)
+    %% ========================================================
+    class Persona {
+        -String id
+        -String username
+        -String password
+        -String fullName
+        -boolean active
+        -Map~Role, UserRole~ roles
+        +addRole(UserRole role) void
+        +removeRole(Role roleType) boolean
+        +hasRole(Role roleType) boolean
+        +getRole(Class roleClass) Optional~T~
+        +getRoles() Collection~UserRole~
+        +getRole() Role
+        +getSummary() String
+        +canCreateStaff() boolean
+        +canManagePlans() boolean
+        +canBookSessions() boolean
+        +canAccessDatabase() boolean
+        +canViewCertificate(boolean planCleared) boolean
+    }
+
+    class UserRole {
+        <<abstract>>
+        -Role roleType
+        +getRoleType() Role
+        +getSummary(Persona player)* String
+        +canCreateStaff() boolean
+        +canManagePlans() boolean
+        +canBookSessions() boolean
+        +canAccessDatabase() boolean
+        +canViewCertificate(boolean planCleared) boolean
+    }
+
+    class Role {
+        <<enumeration>>
+        PATIENT
+        DOCTOR
+        PHYSIO
+        SECRETARY
+        ADMIN
+    }
+
+    class PatientRole {
+        -String fiscalCode
+        -String sport
+        -String assignedDoctorId
+        -String assignedPhysioId
+        +getSummary(Persona player) String
+        +canViewCertificate(boolean planCleared) boolean
+    }
+
+    class DoctorRole {
+        -String specialization
+        -String licenseNumber
+        +getSummary(Persona player) String
+        +canManagePlans() boolean
+        +canViewCertificate(boolean planCleared) boolean
+    }
+
+    class PhysioRole {
+        -String specialization
+        -String licenseNumber
+        +getSummary(Persona player) String
+        +canBookSessions() boolean
+        +canDeleteSessions() boolean
+        +canAssignExercises() boolean
+    }
+
+    class SecretaryRole {
+        -String deskDepartment
+        +getSummary(Persona player) String
+        +canBookSessions() boolean
+        +canManagePackages() boolean
+        +canAccessDatabase() boolean
+    }
+
+    class AdminRole {
+        -String adminCodeUsed
+        +getSummary(Persona player) String
+        +canCreateStaff() boolean
+        +canManagePlans() boolean
+        +canAccessDatabase() boolean
+    }
+
+    UserRole <|-- PatientRole
+    UserRole <|-- DoctorRole
+    UserRole <|-- PhysioRole
+    UserRole <|-- SecretaryRole
+    UserRole <|-- AdminRole
+    Persona "1" *-- "1..*" UserRole : has roles
+    UserRole ..> Role : typed by
+
+    %% ========================================================
+    %% MODELLO CLINICO (com.medicalhub.core.model.clinical)
+    %% ========================================================
+    class RehabPlan {
+        -String id
+        -String patientId
+        -String doctorId
+        -String title
+        -String diagnosis
+        -String joint
+        -String side
+        -double baselineRom
+        -int baselinePain
+        -double baselineStrength
+        -int painAlertThreshold
+        -double romDropThreshold
+        -PlanStatus status
+        -int currentPhaseIndex
+        -List~RehabPhase~ phases
+        -List~ExitCriterion~ exitCriteria
+        +getCurrentPhase() RehabPhase
+        +isLastPhase() boolean
+        +getTotalPlannedSessions() int
+    }
+
+    class PlanStatus {
+        <<enumeration>>
+        DRAFT
+        PRESCRIBED
+        IN_PROGRESS
+        SUSPENDED
+        COMPLETED
+        CLEARED
+    }
+
+    class RehabPhase {
+        -String id
+        -int orderIndex
+        -String name
+        -int plannedSessions
+        -int completedSessions
+        -List~String~ therapies
+        -double targetRom
+        -int targetPain
+        -boolean passed
+        +isValidForPrescription() boolean
+        +hasRemainingSessions() boolean
+    }
+
+    class ExitCriterion {
+        -String id
+        -String parameter
+        -Operator operator
+        -double threshold
+        +isSatisfied(Double actualValue) boolean
+        +describe() String
+    }
+
+    class Session {
+        -String id
+        -String planId
+        -int phaseIndex
+        -String patientId
+        -String physioId
+        -String resourceId
+        -String therapyName
+        -LocalDateTime startTime
+        -int durationMinutes
+        -Status status
+        -Double romFlexion
+        -Double romExtension
+        -Integer painNrs
+        -Double lsiPercent
+        -boolean complicationReported
+        -String notes
+        -String packageIdUsed
+        +getEndTime() LocalDateTime
+        +overlaps(LocalDateTime other, int dur) boolean
+    }
+
+    class HomeExercise {
+        -String id
+        -String patientId
+        -String physioId
+        -String planId
+        -String title
+        -String description
+        -String imageUrl
+        -int difficulty
+    }
+
+    class Questionnaire {
+        -String id
+        -String planId
+        -String patientId
+        -int painNrs
+        -int mobilityScore
+        -String notes
+        -LocalDateTime submittedAt
+    }
+
+    class Certificate {
+        <<record>>
+        +String id
+        +String planId
+        +String patientId
+        +String doctorId
+        +LocalDateTime issuedAt
+        +String criteriaSummary
+        +String verificationCode
+    }
+
+    RehabPlan "1" *-- "1..*" RehabPhase : phases
+    RehabPlan "1" *-- "1..*" ExitCriterion : exitCriteria
+    RehabPlan "1" *-- "0..*" Session : sessions
+    RehabPlan "1" --> "0..*" HomeExercise : prescribes
+    RehabPlan "1" --> "0..*" Questionnaire : tracks
+    RehabPlan ..> PlanStatus : status
+    RehabPlan ..> Certificate : produces
+
+    Persona "1" --> "0..*" RehabPlan : patient / doctor
+    Persona "1" --> "0..*" Session : patient / physio
+
+    %% ========================================================
+    %% MODELLO OPERATIVO (com.medicalhub.core.model.operations)
+    %% ========================================================
+    class Resource {
+        -String id
+        -String name
+        -String type
+        -int capacity
+        -boolean available
+    }
+
+    class SessionPackage {
+        -String id
+        -String patientId
+        -String name
+        -int totalSessions
+        -int remainingSessions
+        -LocalDate expiryDate
+        +isActiveOn(LocalDate date) boolean
+        +consumeOne(LocalDate date) boolean
+        +renew(int extra, LocalDate newExpiry) void
+    }
+
+    class ClinicalRequest {
+        -String id
+        -Type type
+        -String planId
+        -String sessionId
+        -String requesterId
+        -String targetAssigneeId
+        -String motivation
+        -Status status
+    }
+
+    class ClinicalAlert {
+        -String id
+        -String planId
+        -String patientId
+        -String doctorId
+        -String source
+        -String message
+        -Outcome outcome
+        +isOpen() boolean
+    }
+
+    Session "0..*" --> "1" Resource : allocated room
+    Session "0..*" --> "0..1" SessionPackage : consumes
+    ClinicalRequest "0..*" --> "1" RehabPlan : targets
+    ClinicalAlert "0..*" --> "1" RehabPlan : references
+
+    %% ========================================================
+    %% PATTERN 2: STATE PATTERN (com.medicalhub.core.state)
+    %% ========================================================
+    class RehabPlanState {
+        <<interface>>
+        +prescribe(RehabPlan plan, boolean conflict) void
+        +startInProgress(RehabPlan plan) void
+        +approveNextPhase(RehabPlan plan, boolean criteriaMet) void
+        +extendPhase(RehabPlan plan, int extra) void
+        +suspend(RehabPlan plan) void
+        +resume(RehabPlan plan) void
+        +complete(RehabPlan plan, boolean allCriteriaMet) void
+        +clear(RehabPlan plan) void
+        +canBookSession() boolean
+        +forStatus(PlanStatus status)$ RehabPlanState
+    }
+
+    class DraftState {
+        +prescribe(RehabPlan plan, boolean conflict) void
+    }
+    class PrescribedState {
+        +startInProgress(RehabPlan plan) void
+        +suspend(RehabPlan plan) void
+    }
+    class InProgressState {
+        +canBookSession() boolean
+        +approveNextPhase(RehabPlan plan, boolean criteriaMet) void
+        +extendPhase(RehabPlan plan, int extra) void
+        +suspend(RehabPlan plan) void
+        +complete(RehabPlan plan, boolean allCriteriaMet) void
+    }
+    class SuspendedState {
+        +resume(RehabPlan plan) void
+    }
+    class CompletedState {
+        +clear(RehabPlan plan) void
+    }
+    class ClearedState
+
+    RehabPlanState <|.. DraftState
+    RehabPlanState <|.. PrescribedState
+    RehabPlanState <|.. InProgressState
+    RehabPlanState <|.. SuspendedState
+    RehabPlanState <|.. CompletedState
+    RehabPlanState <|.. ClearedState
+    RehabPlan "1" o-- "1" RehabPlanState : delegates lifecycle
+
+    %% ========================================================
+    %% PATTERN 3: OBSERVER PATTERN (com.medicalhub.core.observer)
+    %% ========================================================
+    class ClinicalEventListener {
+        <<interface>>
+        +onNotification(String recipientId, String category, String message)* void
+    }
+
+    class DoctorAlertNotifier {
+        -List~ClinicalEventListener~ listeners
+        +addListener(ClinicalEventListener l) void
+        +removeListener(ClinicalEventListener l) void
+        +notifyDoctor(String docId, String cat, String msg) void
+    }
+
+    class PatientReminderNotifier {
+        -List~ClinicalEventListener~ listeners
+        +addListener(ClinicalEventListener l) void
+        +removeListener(ClinicalEventListener l) void
+        +notifyUser(String userId, String cat, String msg) void
+    }
+
+    DoctorAlertNotifier "1" o-- "0..*" ClinicalEventListener : listeners
+    PatientReminderNotifier "1" o-- "0..*" ClinicalEventListener : listeners
+    ClinicalAlert ..> DoctorAlertNotifier : triggered by
+```
 ---
 
 ### 2.2 State Machine Diagram (`RehabPlan`)

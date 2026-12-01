@@ -305,66 +305,10 @@ Il comportamento del sistema dipende dallo stato del piano (REQ-F-09, F-13, F-17
 - **BOZZA**: in preparazione — modifica, prescrizione, eliminazione.
 - **PRESCRITTO**: in attesa della prima seduta — prenotazioni, annullamento.
 - **IN_CORSO**: fase in svolgimento — prenotazioni, sedute, questionari, sospensione.
-- **IN_RIVALUTAZIONE_INTERMEDIA**: sedute della fase concluse — approvazione della fase, prolungamento, visita finale, sospensione.
-- **SOSPESO_PER_COMPLICANZA**: percorso interrotto — ripresa o chiusura.
-- **COMPLETATO_CON_SUCCESSO**: criteri di uscita superati — firma dell'idoneità.
+- **SOSPESO**: percorso interrotto — ripresa o chiusura.
+- **COMPLETATO**: criteri di uscita superati — firma dell'idoneità.
 - **IDONEITA_RILASCIATA** e **ANNULLATO**: stati finali, sola consultazione.
 
-IN_CORSO e IN_RIVALUTAZIONE_INTERMEDIA sono sottostati dello stato composito **ATTIVO**: la sospensione vale per entrambi e la ripresa riporta nel sottostato di partenza (storia superficiale, H).
-
-A livello di implementazione Java, nel package `com.medicalhub.core.state`, gli stati sopra descritti corrispondono alle classi che implementano `RehabPlanState`:
-
-| Stato (documento) | Classe Java | Note implementative |
-|---|---|---|
-| BOZZA | `DraftState` | Stato iniziale |
-| PRESCRITTO | `PrescribedState` | In attesa della prima seduta |
-| IN_CORSO | `InProgressState` | Sedute attive |
-| IN_RIVALUTAZIONE_INTERMEDIA | `InProgressState` | Sottostato di verifica con flag di blocco prenotazioni |
-| SOSPESO_PER_COMPLICANZA | `SuspendedState` | Blocco per dolore/infortunio |
-| COMPLETATO_CON_SUCCESSO | `CompletedState` | Criteri di uscita superati |
-| IDONEITA_RILASCIATA | `ClearedState` | Certificato emesso (stato finale) |
-| ANNULLATO | — | Chiusura amministrativa del piano |
-
-```mermaid
-stateDiagram-v2
-    [*] --> BOZZA : creaPiano
-    BOZZA --> PRESCRITTO : prescrivi [piano completo]
-    BOZZA --> [*] : elimina
-    PRESCRITTO --> ATTIVO : primaSedutaEseguita
-    PRESCRITTO --> ANNULLATO : annulla [nessuna seduta eseguita]
-    state ATTIVO {
-        [*] --> IN_CORSO
-        IN_CORSO --> IN_RIVALUTAZIONE_INTERMEDIA : when(sedute della fase esaurite)
-        IN_RIVALUTAZIONE_INTERMEDIA --> IN_CORSO : approvaFase [criteri ok] oppure prolunga(n)
-    }
-    ATTIVO --> SOSPESO_PER_COMPLICANZA : sospendi(complicanza)
-    SOSPESO_PER_COMPLICANZA --> ATTIVO : riprendi (H)
-    SOSPESO_PER_COMPLICANZA --> ANNULLATO : chiudi(motivo)
-    ATTIVO --> COMPLETATO_CON_SUCCESSO : visitaFinale [criteri di uscita superati]
-    COMPLETATO_CON_SUCCESSO --> IDONEITA_RILASCIATA : firmaIdoneita / genera certificato
-    IDONEITA_RILASCIATA --> [*]
-    ANNULLATO --> [*]
-```
-
-*Figura 2 — Ciclo di vita del piano (vista semplificata; il diagramma completo in StarUML è nel Documento 4).*
-
-Transizioni (*evento [guardia] / azione*):
-
-- **T1** → BOZZA: creaPiano(protocollo) / copia le fasi
-- **T2** BOZZA → PRESCRITTO: prescrivi [piano completo ∧ nessun altro piano aperto per articolazione e lato]
-- **T3** BOZZA → stato finale: elimina
-- **T4** PRESCRITTO → IN_CORSO: primaSedutaEseguita
-- **T5** PRESCRITTO → ANNULLATO: annulla [nessuna seduta eseguita]
-- **T6** IN_CORSO → IN_RIVALUTAZIONE_INTERMEDIA: when(sedute eseguite = sedute previste) / notifica il medico
-- **T7** IN_RIVALUTAZIONE_INTERMEDIA → IN_CORSO: approvaFase [criteri di passaggio superati ∧ fase non ultima] / fase successiva
-- **T8** IN_RIVALUTAZIONE_INTERMEDIA → IN_CORSO: prolunga(n) [n > 0] / aggiunge n sedute
-- **T9** IN_RIVALUTAZIONE_INTERMEDIA → COMPLETATO_CON_SUCCESSO: visitaFinale [fase ultima ∧ criteri di uscita superati]
-- **T10** ATTIVO → SOSPESO_PER_COMPLICANZA: sospendi / annulla le sedute future, libera le risorse
-- **T11** SOSPESO_PER_COMPLICANZA → ATTIVO (H): riprendi
-- **T12** SOSPESO_PER_COMPLICANZA → ANNULLATO: chiudi(motivo)
-- **T13** COMPLETATO_CON_SUCCESSO → IDONEITA_RILASCIATA: firmaIdoneita [password corretta] / genera il certificato
-
-Transizioni interne: *after(7 giorni) / sollecito al medico* in IN_RIVALUTAZIONE_INTERMEDIA e *after(60 giorni) / sollecito al medico* in SOSPESO_PER_COMPLICANZA.
 
 ### 4.5 Dati, parametri e regole di calcolo
 

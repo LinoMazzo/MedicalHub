@@ -437,13 +437,79 @@ stateDiagram-v2
 
 ---
 
-### 2.3 Sequence Diagram (Prenotazione Seduta con Controllo Conflitti e Pacchetto)
+### 2.3 Sequence Diagram
 
-Il Sequence Diagram rappresenta lo scenario critico di prenotazione di una seduta da 45 minuti (`UC-07` + `UC-08` + `UC-09`), evidenziando il coordinamento tra interfaccia grafica (`AgendaView`), logica applicativa (`BookingService`), stato del piano (`RehabPlanState`), persistenza (`MedicalHubRepository`) e notifiche (`PatientReminderNotifier`).
+Il Sequence Diagram rappresenta lo scenario critico di prenotazione di una seduta da 45 minuti (`UC-07` + `UC-08` + `UC-09`), evidenziando il coordinamento tra interfaccia grafica (`AgendaView`), logica applicativa (`BookingService`), stato del piano (`RehabPlanState`), persistenza (`MedicalHubRepository`), entità seduta (`Session`) e notifiche (`PatientReminderNotifier`).
 
-Il flusso include i frammenti combinati **`alt`** (slot libero vs conflitto su fisioterapista, risorsa o paziente), **`opt`** (scalatura automatica di un `SessionPackage` attivo a scadenza più vicina) e **`loop`** (ricerca di fino a 3 fasce feriali alternative nei 14 giorni successivi tramite `proposeAlternativeSlots`):
+Il flusso adotta i principali costrutti UML di interazione (barre di attivazione, chiamate interne, creazione oggetto `«create»` e guardie) articolati nei seguenti frammenti combinati:
+* **`break`:** interrompe immediatamente l'operazione segnalando un errore se l'utente non è autorizzato oppure se il piano non è nello stato attivo richiesto.
+* **`alt` / `else`:** distingue il percorso positivo di fascia oraria libera (creazione della seduta, salvataggio e invio notifica al paziente) dal caso di conflitto su fisioterapista, risorsa o paziente.
+* **`opt`:** gestisce la scalatura automatica di una seduta dall'eventuale pacchetto attivo del paziente con scadenza più vicina.
+* **`loop`:** esegue, in caso di conflitto, la ricerca iterativa di fino a 3 fasce feriali alternative (08:00–20:00) nei 14 giorni successivi.
 
-<!-- INSERIRE QUI IL DIAGRAMMA MERMAID / IMMAGINE: Sequence Diagram di BookingService.bookSession -->
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Attore as "Attore (Fisioterapista / Segreteria)"
+    participant UI as "AgendaView"
+    participant BS as "BookingService"
+    participant State as "RehabPlanState"
+    participant Repo as "MedicalHubRepository"
+    participant Ses as "Session"
+    participant Notif as "PatientReminderNotifier"
+
+    Attore->>+UI: Compila modulo prenotazione e conferma (45 min)
+    UI->>+BS: Invia richiesta di prenotazione seduta
+
+    BS->>+Repo: Recupera i dati del piano riabilitativo
+    Repo-->>-BS: Restituisce il piano
+
+    BS->>+State: Verifica se lo stato del piano consente prenotazioni
+    State-->>-BS: Esito verifica stato
+
+    break [Utente non autorizzato oppure piano non in corso]
+        BS-->>UI: Segnala operazione non consentita
+        UI-->>Attore: Mostra messaggio di errore
+    end
+
+    BS->>+BS: Avvia verifica disponibilità congiunta
+    BS->>+Repo: Richiede risorsa e lista delle sedute esistenti
+    Repo-->>-BS: Restituisce risorsa e sedute attive
+    Note over BS: Controlla fascia 08:00-20:00, capienza risorsa e sovrapposizioni 45 min
+    BS-->>-BS: Esito disponibilità congiunta
+
+    alt [Slot disponibile]
+        BS->>Ses: <<create>> Crea nuova seduta prenotata (45 min)
+        BS->>+Repo: Cerca i pacchetti sedute del paziente
+        Repo-->>-BS: Elenco pacchetti trovati
+
+        opt [Esiste un pacchetto attivo]
+            BS->>BS: Scala una seduta dal pacchetto e la associa alla seduta
+            BS->>Repo: Aggiorna il pacchetto nell'archivio
+        end
+
+        BS->>+Repo: Salva la nuova seduta
+        Repo-->>-BS: Conferma salvataggio
+
+        BS->>+Notif: Invia notifica di conferma al paziente
+        Notif->>Repo: Registra la notifica in bacheca interna
+        Notif-->>-BS: Conferma invio notifica
+
+        BS-->>UI: Restituisce la seduta prenotata
+        UI-->>Attore: Aggiorna agenda e mostra conferma
+
+    else [Conflitto su fisioterapista, risorsa o paziente]
+        BS-->>-UI: Segnala conflitto di prenotazione
+        UI->>+BS: Richiede fino a 3 fasce alternative
+
+        loop [Entro i 14 giorni successivi e meno di 3 alternative]
+            BS->>BS: Verifica disponibilità slot (solo feriali 08:00-20:00)
+        end
+
+        BS-->>-UI: Restituisce le fasce feriali disponibili
+        UI-->>Attore: Mostra avviso con le alternative proposte
+    end
+```
 
 ---
 

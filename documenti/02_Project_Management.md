@@ -9,6 +9,7 @@
 | :--- | :--- | :--- | :--- |
 | **1.0.0** | 13/10/2026 | Ghislanzoni Fabio | Versione iniziale del Documento di Gestione del Progetto |
 | **1.1.0** | 10/11/2026 | Ghislanzoni Fabio | Major updates |
+| **1.1.1** | 1/12/2026 | Ghislanzoni Fabio  | Updates |
 
 ---
 
@@ -54,16 +55,16 @@ In accordo con le linee guida (che suggeriscono di formalizzare con diagrammi UM
 ### Organizzazione in Sprint (Timebox)
 Il cronoprogramma effettivo dello sviluppo è stato ripartito in **4 Sprint** a timebox rigido di 2 settimane ciascuno:
 
-* **Sprint 1 (01/10/2026 – 16/10/2026):**
+* **Sprint 1 (01/10/2026 – 31/10/2026):**
   * *Obiettivi:* Analisi preliminare del problema, stesura del *Project Plan* (Doc 1), definizione dei ruoli, impostazione del repository GitHub e prima elicitazione dei requisiti.
   * *Output:* Project Plan v1.0.0 sottomesso per approvazione formale al docente tramite GitHub Issue.
-* **Sprint 2 (17/10/2026 – 31/10/2026):**
+* **Sprint 2 (01/11/2026 – 15/11/2026):**
   * *Obiettivi:* Redazione della specifica formale dei requisiti (Doc 3 IEEE 830 - prima versione) e Use Case Diagram; modellazione del Class Diagram in StarUML v5; generazione dello scheletro del codice tramite Javazzar.
   * *Output:* Modello StarUML (`MedicalHub.mdj`), prime classi Java di dominio compilabili.
-* **Sprint 3 (01/11/2026 – 15/11/2026):**
+* **Sprint 3 (16/11/2026 – 30/11/2026):**
   * *Obiettivi:* Ristrutturazione architetturale nei 3 moduli Maven (`MED_core`, `MED_database`, `MED_gui`); implementazione della logica dei servizi; integrazione del database embedded SQLite (`DatabaseConnection` Singleton e DAO).
   * *Output:* Build Maven verde (`mvn clean test`), file di database locale `medicalhub.db` generato a runtime, prime classi GUI.
-* **Sprint 4 (16/11/2026 – 30/11/2026):**
+* **Sprint 4 (1/12/2026 – 14/12/2026):**
   * *Obiettivi:* Completamento dell'interfaccia utente grafica; stesura della suite di test unitari JUnit 5 per il core e la persistenza;  analisi statica del codice (calcolo metriche); refactoring degli antipattern; consolidamento dei 6 documenti finali e freeze del codice 5 giorni prima della presentazione orale.
   * *Output:* Release stabile su branch `main`, slide della presentazione e repository collaudata per la demo live.
 

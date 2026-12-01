@@ -12,6 +12,7 @@
 | **1.1.0** | 30/11/2026 | Mazzoleni Lino | Aggiunta software architecture |
 | **1.1.1** | 01/12/2026 | Ghislanzoni Fabio | Aggiunta Class Diagram |
 | **1.1.2** | 01/12/2026 | Mazzoleni Lino | Aggiunta State Diagram |
+| **1.1.3** | 01/12/2026 | Franchini Mattia | Aggiunta Sequence Diagram |
 
 ---
 

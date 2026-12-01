@@ -10,6 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **1.0.0** | 30/11/2026 | Franchini Mattia | Prima stesura del Documento di Design (Modelling, Architecture, Design & Pattern) |
 | **1.1.0** | 30/11/2026 | Mazzoleni Lino | Aggiunta software architecture |
+| **1.1.1** | 30/11/2026 | Ghislanzoni Fabio | Aggiunta Class Diagram |
 
 ---
 

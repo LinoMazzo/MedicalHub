@@ -3,10 +3,13 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.state;
+package com.medicalhub.core.state;
 
 import java.util.*;
+import com.medicalhub.core.exception.InvalidPlanStateException;
 import java.time.*;
+import com.medicalhub.core.model.clinical.RehabPlan;
+import com.medicalhub.core.model.clinical.PlanStatus;
 
 
 
@@ -23,14 +26,19 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@NebaxVuGRFSwzbPcQuqFhg== >>
     // ----------- >>
-    void prescribe(RehabPlan plan, boolean conflict);
+    default void prescribe(RehabPlan plan, boolean hasOtherOpenPlanForSameJointAndSide) {
+    	throw new InvalidPlanStateException("Prescrizione non consentita nello stato: " + plan.getStatus().getLabel());
+    }
     /**
     * @param plan
     */
 
     // ----------- << method.annotations@FzHfdarzTtydAIWjkGM8cA== >>
     // ----------- >>
-    void startInProgress(RehabPlan plan);
+    void startInProgress(RehabPlan plan) {
+    	throw new InvalidPlanStateException("Avvio in corso non consentito nello stato: " + plan.getStatus().getLabel());
+    }
+    }
     /**
     * @param plan 
     * @param criteriaMet
@@ -38,7 +46,9 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@9VYRDzDqSPuXzGBHNqlrUQ== >>
     // ----------- >>
-    void approveNextPhase(RehabPlan plan, boolean criteriaMet);
+    void approveNextPhase(RehabPlan plan, boolean criteriaMet) {
+    	throw new InvalidPlanStateException("Avanzamento fase non consentito nello stato: " + plan.getStatus().getLabel());
+    }
     /**
     * @param plan 
     * @param extra
@@ -46,21 +56,27 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@D2CXuWpzQPyzZtmXVVbd4w== >>
     // ----------- >>
-    void extendPhase(RehabPlan plan, int extra);
+    void extendPhase(RehabPlan plan, int extra) {
+    	throw new InvalidPlanStateException("Prolungamento fase non consentito nello stato: " + plan.getStatus().getLabel());
+    }
     /**
     * @param plan
     */
 
     // ----------- << method.annotations@PdwYKDNbSXKLqHFaqVsDwg== >>
     // ----------- >>
-    void suspend(RehabPlan plan);
+    void suspend(RehabPlan plan) {
+    	throw new InvalidPlanStateException("Sospensione non consentita nello stato: " + plan.getStatus().getLabel());
+    }
     /**
     * @param plan
     */
 
     // ----------- << method.annotations@ZoofKccgR5mfySApKipkHw== >>
     // ----------- >>
-    void resume(RehabPlan plan);
+    void resume(RehabPlan plan) {
+    	throw new InvalidPlanStateException("Ripresa non consentita nello stato: " + plan.getStatus().getLabel());
+    }
     /**
     * @param plan 
     * @param allCriteriaMet
@@ -68,24 +84,39 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@6bNeIqrETmajDANEq5ZXvw== >>
     // ----------- >>
-    void complete(RehabPlan plan, boolean allCriteriaMet);
+    void complete(RehabPlan plan, boolean allCriteriaMet) {
+    	throw new InvalidPlanStateException("Completamento non consentito nello stato: " + plan.getStatus().getLabel());
+    }
     /**
     * @param plan
     */
 
     // ----------- << method.annotations@msP+ekPUTqG0K6gCoZaq9g== >>
     // ----------- >>
-    void clear(RehabPlan plan);
+    void clear(RehabPlan plan) {
+    	throw new InvalidPlanStateException("Rilascio idoneità non consentito nello stato: " + plan.getStatus().getLabel());
+    }
     // ----------- << method.annotations@MA4WneD8T2igZI6maU4NSw== >>
     // ----------- >>
-    boolean canBookSession();
+    boolean canBookSession() {
+    	return false;
+    }
     /**
     * @param status
     */
 
     // ----------- << method.annotations@YZCvP0TGQUSKwOH7UDnQcA== >>
     // ----------- >>
-    RehabPlanState forStatus(PlanStatus status);
+    RehabPlanState forStatus(PlanStatus status) {
+    	return switch (status) {
+        case DRAFT -> new DraftState();
+        case PRESCRIBED -> new PrescribedState();
+        case IN_PROGRESS -> new InProgressState();
+        case SUSPENDED -> new SuspendedState();
+        case COMPLETED -> new CompletedState();
+        case CLEARED -> new ClearedState();
+    	};
+    }
 // ----------- << interface.extras@w8FoEnleR0qv1AwWFUeQtw== >>
 // ----------- >>
 }

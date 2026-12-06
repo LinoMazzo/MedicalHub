@@ -35,9 +35,8 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@FzHfdarzTtydAIWjkGM8cA== >>
     // ----------- >>
-    void startInProgress(RehabPlan plan) {
+    default void startInProgress(RehabPlan plan) {
     	throw new InvalidPlanStateException("Avvio in corso non consentito nello stato: " + plan.getStatus().getLabel());
-    }
     }
     /**
     * @param plan 
@@ -46,7 +45,7 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@9VYRDzDqSPuXzGBHNqlrUQ== >>
     // ----------- >>
-    void approveNextPhase(RehabPlan plan, boolean criteriaMet) {
+    default void approveNextPhase(RehabPlan plan, boolean criteriaMet) {
     	throw new InvalidPlanStateException("Avanzamento fase non consentito nello stato: " + plan.getStatus().getLabel());
     }
     /**
@@ -56,7 +55,7 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@D2CXuWpzQPyzZtmXVVbd4w== >>
     // ----------- >>
-    void extendPhase(RehabPlan plan, int extra) {
+    default void extendPhase(RehabPlan plan, int extra) {
     	throw new InvalidPlanStateException("Prolungamento fase non consentito nello stato: " + plan.getStatus().getLabel());
     }
     /**
@@ -65,7 +64,7 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@PdwYKDNbSXKLqHFaqVsDwg== >>
     // ----------- >>
-    void suspend(RehabPlan plan) {
+    default void suspend(RehabPlan plan) {
     	throw new InvalidPlanStateException("Sospensione non consentita nello stato: " + plan.getStatus().getLabel());
     }
     /**
@@ -74,7 +73,7 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@ZoofKccgR5mfySApKipkHw== >>
     // ----------- >>
-    void resume(RehabPlan plan) {
+    default void resume(RehabPlan plan) {
     	throw new InvalidPlanStateException("Ripresa non consentita nello stato: " + plan.getStatus().getLabel());
     }
     /**
@@ -84,7 +83,7 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@6bNeIqrETmajDANEq5ZXvw== >>
     // ----------- >>
-    void complete(RehabPlan plan, boolean allCriteriaMet) {
+    default void complete(RehabPlan plan, boolean allCriteriaMet) {
     	throw new InvalidPlanStateException("Completamento non consentito nello stato: " + plan.getStatus().getLabel());
     }
     /**
@@ -93,12 +92,12 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@msP+ekPUTqG0K6gCoZaq9g== >>
     // ----------- >>
-    void clear(RehabPlan plan) {
+    default void clear(RehabPlan plan) {
     	throw new InvalidPlanStateException("Rilascio idoneità non consentito nello stato: " + plan.getStatus().getLabel());
     }
     // ----------- << method.annotations@MA4WneD8T2igZI6maU4NSw== >>
     // ----------- >>
-    boolean canBookSession() {
+    default boolean canBookSession() {
     	return false;
     }
     /**
@@ -107,14 +106,14 @@ public interface RehabPlanState {
 
     // ----------- << method.annotations@YZCvP0TGQUSKwOH7UDnQcA== >>
     // ----------- >>
-    RehabPlanState forStatus(PlanStatus status) {
+    static RehabPlanState forStatus(PlanStatus status) {
     	return switch (status) {
-        case DRAFT -> new DraftState();
-        case PRESCRIBED -> new PrescribedState();
-        case IN_PROGRESS -> new InProgressState();
-        case SUSPENDED -> new SuspendedState();
-        case COMPLETED -> new CompletedState();
-        case CLEARED -> new ClearedState();
+        	case DRAFT -> new DraftState();
+        	case PRESCRIBED -> new PrescribedState();
+        	case IN_PROGRESS -> new InProgressState();
+        	case SUSPENDED -> new SuspendedState();
+        	case COMPLETED -> new CompletedState();
+        	case CLEARED -> new ClearedState();
     	};
     }
 // ----------- << interface.extras@w8FoEnleR0qv1AwWFUeQtw== >>

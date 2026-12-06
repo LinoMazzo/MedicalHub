@@ -3,11 +3,14 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.state;
+package com.medicalhub.core.state;
 
 import java.util.*;
 import java.time.*;
-
+import com.medicalhub.core.exception.InvalidPlanStateException;
+import com.medicalhub.core.model.clinical.PlanStatus;
+import com.medicalhub.core.model.clinical.RehabPhase;
+import com.medicalhub.core.model.clinical.RehabPlan;
 
 
 // ----------- << imports@Ukee1ZPhSKyzzduldh5JJQ== >>
@@ -23,9 +26,21 @@ public class DraftState implements RehabPlanState {
 
     // ----------- << method.annotations@LR/2BiQqRk6KA0Z45NCrkw== >>
     // ----------- >>
-    public void prescribe(RehabPlan plan, boolean conflict) {
-    // ----------- << method.body@LR/2BiQqRk6KA0Z45NCrkw== >>
-    // ----------- >>
+	@Override
+    public void prescribe(RehabPlan plan, boolean hasOtherOpenPlanForSameJointAndSide) {
+        if (hasOtherOpenPlanForSameJointAndSide) {
+            throw new InvalidPlanStateException(
+                    "Esiste già un piano aperto sullo stesso distretto/lato per questo paziente.");
+        }
+        if (plan.getPhases().isEmpty()) {
+            throw new InvalidPlanStateException("Definire almeno una fase prima di prescrivere il piano.");
+        }
+        for (RehabPhase phase : plan.getPhases()) {
+            if (!phase.isValidForPrescription()) {
+                throw new InvalidPlanStateException("La fase '" + phase.getName() + "' richiede terapie e sedute > 0.");
+            }
+        }
+        plan.setStatus(PlanStatus.PRESCRIBED);
     }
 // ----------- << class.extras@Ukee1ZPhSKyzzduldh5JJQ== >>
 // ----------- >>

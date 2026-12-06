@@ -17,7 +17,7 @@ import java.time.*;
 
 // ----------- << class.annotations@XEXnZImaTsu6xnYcrQsxWw== >>
 // ----------- >>
-public class SuspendedState extends RehabPlanState {
+public class SuspendedState implements RehabPlanState {
     /**
     * @param plan
     */

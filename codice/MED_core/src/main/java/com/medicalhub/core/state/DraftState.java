@@ -15,7 +15,7 @@ import java.time.*;
 
 // ----------- << class.annotations@Ukee1ZPhSKyzzduldh5JJQ== >>
 // ----------- >>
-public class DraftState extends RehabPlanState {
+public class DraftState implements RehabPlanState {
     /**
     * @param plan 
     * @param conflict

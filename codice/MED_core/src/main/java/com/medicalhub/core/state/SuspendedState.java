@@ -3,8 +3,10 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.state;
+package com.medicalhub.core.state;
 
+import com.medicalhub.core.model.clinical.PlanStatus;
+import com.medicalhub.core.model.clinical.RehabPlan;
 import java.util.*;
 import java.time.*;
 
@@ -22,9 +24,13 @@ public class SuspendedState extends RehabPlanState {
 
     // ----------- << method.annotations@bu7WATkfTFu18UTZFwfYNQ== >>
     // ----------- >>
+	@Override
     public void resume(RehabPlan plan) {
-    // ----------- << method.body@bu7WATkfTFu18UTZFwfYNQ== >>
-    // ----------- >>
+        PlanStatus target = plan.getPreviousActiveStatus() != null
+                ? plan.getPreviousActiveStatus()
+                : PlanStatus.IN_PROGRESS;
+        plan.setPreviousActiveStatus(null);
+        plan.setStatus(target);
     }
 // ----------- << class.extras@XEXnZImaTsu6xnYcrQsxWw== >>
 // ----------- >>

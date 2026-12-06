@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.state;
+package com.medicalhub.core.state;
 
 import java.util.*;
 import java.time.*;
@@ -15,7 +15,7 @@ import java.time.*;
 
 // ----------- << class.annotations@h9Osy+ufQH2yz5BilHZUhQ== >>
 // ----------- >>
-public class ClearedState extends RehabPlanState {
+public class ClearedState implements RehabPlanState {
 // ----------- << class.extras@h9Osy+ufQH2yz5BilHZUhQ== >>
 // ----------- >>
 }

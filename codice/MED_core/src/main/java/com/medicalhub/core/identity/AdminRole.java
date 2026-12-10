@@ -20,12 +20,13 @@ public class AdminRole extends UserRole {
     // ----------- >>
     private String adminCodeUsed;
 
-    private String getAdminCodeUsed() {
-        return adminCodeUsed;
+    public AdminRole(String adminCodeUsed) {
+        super(Role.ADMIN);
+        this.adminCodeUsed = adminCodeUsed != null ? adminCodeUsed.trim() : "";
     }
 
-    private void setAdminCodeUsed(String adminCodeUsed) {
-        this.adminCodeUsed = adminCodeUsed;
+    private String getAdminCodeUsed() {
+        return adminCodeUsed;
     }
 
     /**
@@ -38,25 +39,72 @@ public class AdminRole extends UserRole {
     public String getSummary(Persona player) {
     // ----------- << method.body@duDrIrv6S7+Rk2Fb3S/nlA== >>
     // ----------- >>
+        return "Amministratore: " + player.getFullName();
     }
     // ----------- << method.annotations@8JEK8nwjTmiAOIQVQZ+RuQ== >>
     // ----------- >>
     public boolean canCreateStaff() {
     // ----------- << method.body@8JEK8nwjTmiAOIQVQZ+RuQ== >>
     // ----------- >>
+        return true;
     }
     // ----------- << method.annotations@FVJFoybaT8G31M7A9mbn1Q== >>
     // ----------- >>
     public boolean canManagePlans() {
     // ----------- << method.body@FVJFoybaT8G31M7A9mbn1Q== >>
     // ----------- >>
+        return true;
     }
     // ----------- << method.annotations@2dW/qDBfTFCzYH4gh3kbaA== >>
     // ----------- >>
     public boolean canAccessDatabase() {
     // ----------- << method.body@2dW/qDBfTFCzYH4gh3kbaA== >>
     // ----------- >>
+        return true;
     }
+
+    @Override
+    public boolean canViewCertificate(boolean planCleared) { 
+        return true; 
+    }
+
+    @Override
+    public boolean canBookSessions() { 
+        return true; 
+    }
+
+    @Override
+    public boolean canRescheduleRestricted() { 
+        return true; 
+    }
+
+    @Override
+    public boolean canRescheduleUnrestricted() { 
+        return true; 
+    }
+
+    @Override
+    public boolean canDeleteSessions() { 
+        return true; 
+    }
+
+    @Override
+    public boolean canAssignExercises() { 
+        return true; 
+    }
+
+    @Override
+    public boolean canManagePackages() { 
+        return true; 
+    }
+
+    @Override
+    public boolean canAccessDatabase() { 
+        return true; 
+    }
+
+    public String getAdminCodeUsed() { return adminCodeUsed; }
+    public void setAdminCodeUsed(String adminCodeUsed) { this.adminCodeUsed = adminCodeUsed; }
 // ----------- << class.extras@PPdvGCLkSG+0X2L4YsFBIw== >>
 // ----------- >>
 }

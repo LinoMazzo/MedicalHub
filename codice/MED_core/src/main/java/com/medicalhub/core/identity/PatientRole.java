@@ -32,6 +32,12 @@ public class PatientRole extends UserRole {
     // ----------- >>
     private String assignedPhysioId;
 
+    public PatientRole(String fiscalCode, String sport) {
+        super(Role.PATIENT);
+        this.fiscalCode = fiscalCode != null ? fiscalCode.trim().toUpperCase() : "";
+        this.sport = sport != null ? sport.trim() : "";
+    }
+
     private String getFiscalCode() {
         return fiscalCode;
     }

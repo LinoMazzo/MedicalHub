@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.identity;
+package com.medicalhub.core.model.identity;
 
 import java.util.*;
 import java.time.*;
@@ -23,6 +23,12 @@ public class DoctorRole extends UserRole {
     // ----------- << attribute.annotations@gG98pXxOT+mZLtAbjmIokg== >>
     // ----------- >>
     private String licenseNumber;
+
+    public DoctorRole(String specialization, String licenseNumber) {
+        super(Role.DOCTOR);
+        this.specialization = specialization != null ? specialization.trim() : "";
+        this.licenseNumber = licenseNumber != null ? licenseNumber.trim() : "";
+    }
 
     private String getSpecialization() {
         return specialization;
@@ -50,12 +56,14 @@ public class DoctorRole extends UserRole {
     public String getSummary(Persona player) {
     // ----------- << method.body@HAGSYdPaTWaBNJDr6HWp/A== >>
     // ----------- >>
+        return "Dr. " + player.getFullName() + (specialization.isBlank() ? "" : " (" + specialization + ")");
     }
     // ----------- << method.annotations@ngUoPPrwS3uFTEeNgzmgXA== >>
     // ----------- >>
     public boolean canManagePlans() {
     // ----------- << method.body@ngUoPPrwS3uFTEeNgzmgXA== >>
     // ----------- >>
+        return true;
     }
     /**
     * @param planCleared
@@ -66,6 +74,7 @@ public class DoctorRole extends UserRole {
     public boolean canViewCertificate(boolean planCleared) {
     // ----------- << method.body@OOGhYeMvS8is8rwA9LGecw== >>
     // ----------- >>
+        return true;
     }
 // ----------- << class.extras@LCCm+yQcTTmcg9/7sfDitg== >>
 // ----------- >>

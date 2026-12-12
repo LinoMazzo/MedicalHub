@@ -55,11 +55,11 @@ public class PatientRole extends UserRole {
     }
 
     private void setFiscalCode(String fiscalCode) {
-        this.fiscalCode = fiscalCode;
+        this.fiscalCode = fiscalCode != null ? fiscalCode.trim().toUpperCase() : "";
     }
 
     private void setSport(String sport) {
-        this.sport = sport;
+        this.sport = sport != null ? sport.trim() : "";
     }
 
     private void setAssignedDoctorId(String assignedDoctorId) {
@@ -80,6 +80,7 @@ public class PatientRole extends UserRole {
     public String getSummary(Persona player) {
     // ----------- << method.body@fJLKegMJRfWA12RrSv27dg== >>
     // ----------- >>
+        return player.getFullName() + " (" + fiscalCode + ") - " + sport;
     }
     /**
     * @param planCleared
@@ -90,6 +91,7 @@ public class PatientRole extends UserRole {
     public boolean canViewCertificate(boolean planCleared) {
     // ----------- << method.body@D76aWzKPSdaF8EotojalQg== >>
     // ----------- >>
+        return planCleared;
     }
 // ----------- << class.extras@Z4l8ofdRT9m08U2F/ApsEA== >>
 // ----------- >>

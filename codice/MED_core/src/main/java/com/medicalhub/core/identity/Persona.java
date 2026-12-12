@@ -5,12 +5,15 @@
 */
 package .com.medicalhub.core.identity;
 
-import java.util.*;
-import java.time.*;
+package com.medicalhub.core.model.identity;
 
-
-import .com.medicalhub.core.clinical.RehabPlan;
-import .com.medicalhub.core.clinical.Session;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
 // ----------- << imports@WoBmtb8GRaCAFh4Zd6YCGg== >>
 // ----------- >>
 
@@ -35,24 +38,21 @@ public class Persona {
 
     // ----------- << attribute.annotations@L30VtEhURoKDvHzRw1tr4Q== >>
     // ----------- >>
-    private boolean active;
+    private boolean active = true;
 
     // ----------- << attribute.annotations@H+e0F8X7TzuaAhjETHBcxg== >>
     // ----------- >>
-    private Map<Role, UserRole> roles;
+    private final Map<Role, UserRole> roles = new LinkedHashMap<>();
 
-    // ----------- << attribute.annotations@3CLsDHjMSNCtP/LHY6P/aw== >>
-    // ----------- >>
-    private Set<UserRole>  = new HashSet<>();
-
-    // ----------- << attribute.annotations@M/Y9Vs45TXOSLO0kMZ8YyQ== >>
-    // ----------- >>
-    private Set<RehabPlan>  = new HashSet<>();
-
-    // ----------- << attribute.annotations@jcnF/ZKIQiqijbwQL0ZzRw== >>
-    // ----------- >>
-    private Set<Session>  = new HashSet<>();
-
+    public Persona(String id, String username, String password, String fullName, UserRole initialRole) {
+        this.id = Objects.requireNonNull(id, "ID obbligatorio");
+        this.username = Objects.requireNonNull(username, "Username obbligatorio");
+        this.password = Objects.requireNonNull(password, "Password obbligatoria");
+        this.fullName = Objects.requireNonNull(fullName, "Nome completo obbligatorio");
+        if (initialRole != null) {
+            addRole(initialRole);
+        }
+    }
     private String getId() {
         return id;
     }
@@ -71,22 +71,6 @@ public class Persona {
 
     private boolean isActive() {
         return active;
-    }
-
-    private Map<Role, UserRole> getRoles() {
-        return roles;
-    }
-
-    public Set<UserRole> get() {
-        return ;
-    }
-
-    public Set<RehabPlan> get() {
-        return ;
-    }
-
-    public Set<Session> get() {
-        return ;
     }
 
     private void setId(String id) {
@@ -109,68 +93,7 @@ public class Persona {
         this.active = active;
     }
 
-    private void setRoles(Map<Role, UserRole> roles) {
-        this.roles = roles;
-    }
 
-    /**
-    * @param role
-    */
-
-    // ----------- << method.annotations@825/LVcYSg+1jJkTITq1lw== >>
-    // ----------- >>
-    public void addRole(UserRole role) {
-    // ----------- << method.body@825/LVcYSg+1jJkTITq1lw== >>
-    // ----------- >>
-    }
-    /**
-    * @param roleType
-    */
-
-    // ----------- << method.annotations@QtOAEgfjQwS9PgyiepMA3A== >>
-    // ----------- >>
-    public boolean removeRole(Role roleType) {
-    // ----------- << method.body@QtOAEgfjQwS9PgyiepMA3A== >>
-    // ----------- >>
-    }
-    /**
-    * @param roleType
-    */
-
-    // ----------- << method.annotations@jalFoMdXQbuPn4eMgIJ/gg== >>
-    // ----------- >>
-    public boolean hasRole(Role roleType) {
-    // ----------- << method.body@jalFoMdXQbuPn4eMgIJ/gg== >>
-    // ----------- >>
-    }
-    /**
-    * @param roleClass
-    */
-
-    // ----------- << method.annotations@rwX8BxyPSz2FfFhhvIMT0w== >>
-    // ----------- >>
-    public Optional<T> getRole(Class roleClass) {
-    // ----------- << method.body@rwX8BxyPSz2FfFhhvIMT0w== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@b4XvEDFFTnG0ROTeJVSpPQ== >>
-    // ----------- >>
-    public Collection<UserRole> getRoles() {
-    // ----------- << method.body@b4XvEDFFTnG0ROTeJVSpPQ== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@QZMEJiJ5Tii64BwBGo99+Q== >>
-    // ----------- >>
-    public Role getRole() {
-    // ----------- << method.body@QZMEJiJ5Tii64BwBGo99+Q== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@jrHWkz9iQ6uw95sgLqDuzg== >>
-    // ----------- >>
-    public String getSummary() {
-    // ----------- << method.body@jrHWkz9iQ6uw95sgLqDuzg== >>
-    // ----------- >>
-    }
     // ----------- << method.annotations@Ap8GWa4NTM6AfUR8+bjX/A== >>
     // ----------- >>
     public boolean canCreateStaff() {

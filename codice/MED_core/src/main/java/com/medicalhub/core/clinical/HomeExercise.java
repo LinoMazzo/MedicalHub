@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.clinical;
+package com.medicalhub.core.clinical;
 
 import java.util.*;
 import java.time.*;
@@ -47,10 +47,27 @@ public class HomeExercise {
     // ----------- << attribute.annotations@u+/ffnspSfynpLTIEhoXYw== >>
     // ----------- >>
     private int difficulty;
+    
+    private LocalDateTime createdAt = LocalDateTime.now();
 
     // ----------- << attribute.annotations@iPWYTI0iQyqTdD9XrZ196g== >>
     // ----------- >>
-    private RehabPlan ;
+    public HomeExercise() {}
+
+    public HomeExercise(String id, String patientId, String physioId, String planId,
+                        String title, String description, String imageUrl, int difficulty) {
+        if (difficulty < 1 || difficulty > 3) {
+            throw new IllegalArgumentException("La difficoltà deve essere compresa tra 1 e 3.");
+        }
+        this.id = id;
+        this.patientId = patientId;
+        this.physioId = physioId;
+        this.planId = planId;
+        this.title = title;
+        this.description = description;
+        this.imageUrl = imageUrl != null ? imageUrl : "";
+        this.difficulty = difficulty;
+    }
 
     private String getId() {
         return id;
@@ -84,9 +101,6 @@ public class HomeExercise {
         return difficulty;
     }
 
-    public RehabPlan get() {
-        return ;
-    }
 
     private void setId(String id) {
         this.id = id;
@@ -116,13 +130,15 @@ public class HomeExercise {
         this.imageUrl = imageUrl;
     }
 
-    private void setDifficulty(int difficulty) {
+    public void setDifficulty(int difficulty) {
+        if (difficulty < 1 || difficulty > 3) {
+            throw new IllegalArgumentException("La difficoltà deve essere compresa tra 1 e 3.");
+        }
         this.difficulty = difficulty;
     }
-
-    public void set(RehabPlan ) {
-        this. = ;
-    }
+    
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
 // ----------- << class.extras@0jMYKnUBRc+GLaLKU6Yhug== >>
 // ----------- >>

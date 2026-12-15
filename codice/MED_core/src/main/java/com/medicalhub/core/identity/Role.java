@@ -16,12 +16,21 @@ import java.time.*;
 // ----------- << class.annotations@Xo5E0xVsRAKDFRCgbhjIog== >>
 // ----------- >>
 public enum Role {
-    PATIENT,
-    DOCTOR,
-    PHYSIO,
-    SECRETARY,
-    ADMIN;
+    PATIENT("Paziente"),
+    DOCTOR("Medico"),
+    PHYSIO("Fisioterapista"),
+    SECRETARY("Segreteria"),
+    ADMIN("Amministratore");
 
+    private final String displayName;
+
+    Role(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
 // ----------- << enum.extras@Xo5E0xVsRAKDFRCgbhjIog== >>
 // ----------- >>
 }

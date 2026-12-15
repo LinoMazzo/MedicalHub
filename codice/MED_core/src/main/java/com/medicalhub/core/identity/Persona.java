@@ -3,8 +3,6 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.identity;
-
 package com.medicalhub.core.model.identity;
 
 import java.util.Collection;
@@ -53,81 +51,147 @@ public class Persona {
             addRole(initialRole);
         }
     }
-    private String getId() {
+
+    public String getId() {
         return id;
     }
 
-    private String getUsername() {
+    public String getUsername() {
         return username;
     }
 
-    private String getPassword() {
+    public String getPassword() {
         return password;
     }
 
-    private String getFullName() {
+    public String getFullName() {
         return fullName;
     }
 
-    private boolean isActive() {
+    public boolean isActive() {
         return active;
     }
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setUsername(String username) {
+    public void setUsername(String username) {
         this.username = username;
     }
 
-    private void setPassword(String password) {
+    public void setPassword(String password) {
         this.password = password;
     }
 
-    private void setFullName(String fullName) {
+    public void setFullName(String fullName) {
         this.fullName = fullName;
     }
 
-    private void setActive(boolean active) {
+    public void setActive(boolean active) {
         this.active = active;
     }
-
 
     // ----------- << method.annotations@Ap8GWa4NTM6AfUR8+bjX/A== >>
     // ----------- >>
     public boolean canCreateStaff() {
     // ----------- << method.body@Ap8GWa4NTM6AfUR8+bjX/A== >>
+        return roles.values().stream().anyMatch(UserRole::canCreateStaff);
     // ----------- >>
     }
+
     // ----------- << method.annotations@oyVGew2lQ9atNnfommfF/g== >>
     // ----------- >>
     public boolean canManagePlans() {
     // ----------- << method.body@oyVGew2lQ9atNnfommfF/g== >>
+        return roles.values().stream().anyMatch(UserRole::canManagePlans);
     // ----------- >>
     }
+
     // ----------- << method.annotations@xcnqXMSLT3qAIDF+lhpaVQ== >>
     // ----------- >>
     public boolean canBookSessions() {
     // ----------- << method.body@xcnqXMSLT3qAIDF+lhpaVQ== >>
+        return roles.values().stream().anyMatch(UserRole::canBookSessions);
     // ----------- >>
     }
+
     // ----------- << method.annotations@lpdQYeNcQ+acA7lWnxXigA== >>
     // ----------- >>
     public boolean canAccessDatabase() {
     // ----------- << method.body@lpdQYeNcQ+acA7lWnxXigA== >>
+        return roles.values().stream().anyMatch(UserRole::canAccessDatabase);
     // ----------- >>
     }
+
     /**
     * @param planCleared
     */
-
     // ----------- << method.annotations@Vng/JtE+TnqdELB/64f41A== >>
     // ----------- >>
     public boolean canViewCertificate(boolean planCleared) {
     // ----------- << method.body@Vng/JtE+TnqdELB/64f41A== >>
+        return roles.values().stream().anyMatch(r -> r.canViewCertificate(planCleared));
     // ----------- >>
     }
+
 // ----------- << class.extras@WoBmtb8GRaCAFh4Zd6YCGg== >>
+    public void addRole(UserRole role) {
+        Objects.requireNonNull(role, "Ruolo obbligatorio");
+        roles.put(role.getRoleType(), role);
+    }
+
+    public boolean removeRole(Role roleType) {
+        if (roles.size() <= 1) {
+            throw new IllegalStateException("Una persona deve avere almeno un ruolo.");
+        }
+        return roles.remove(roleType) != null;
+    }
+
+    public boolean hasRole(Role roleType) {
+        return roles.containsKey(roleType);
+    }
+
+    public <T extends UserRole> Optional<T> getRole(Class<T> roleClass) {
+        return roles.values().stream()
+                .filter(roleClass::isInstance)
+                .map(roleClass::cast)
+                .findFirst();
+    }
+
+    public Collection<UserRole> getRoles() {
+        return Collections.unmodifiableCollection(roles.values());
+    }
+
+    public Role getRole() {
+        return roles.keySet().stream().findFirst()
+                .orElseThrow(() -> new IllegalStateException("Nessun ruolo assegnato."));
+    }
+
+    public String getSummary() {
+        return roles.values().stream()
+                .map(r -> r.getSummary(this))
+                .collect(Collectors.joining(" · "));
+    }
+
+    public boolean canRescheduleRestricted() {
+        return roles.values().stream().anyMatch(UserRole::canRescheduleRestricted);
+    }
+
+    public boolean canRescheduleUnrestricted() {
+        return roles.values().stream().anyMatch(UserRole::canRescheduleUnrestricted);
+    }
+
+    public boolean canDeleteSessions() {
+        return roles.values().stream().anyMatch(UserRole::canDeleteSessions);
+    }
+
+    public boolean canAssignExercises() {
+        return roles.values().stream().anyMatch(UserRole::canAssignExercises);
+    }
+
+    public boolean canManagePackages() {
+        return roles.values().stream().anyMatch(UserRole::canManagePackages);
+    }
 // ----------- >>
 }

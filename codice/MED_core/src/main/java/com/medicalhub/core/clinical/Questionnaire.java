@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.clinical;
+package com.medicalhub.core.clinical;
 
 import java.util.*;
 import java.time.*;
@@ -42,11 +42,21 @@ public class Questionnaire {
 
     // ----------- << attribute.annotations@S6Hb7/YlQ5em693yBARrhg== >>
     // ----------- >>
-    private LocalDateTime submittedAt;
+    private LocalDateTime submittedAt = LocalDateTime.now();;
 
     // ----------- << attribute.annotations@/bLf7Wx6T0Swnx+U1F3TdQ== >>
     // ----------- >>
-    private RehabPlan ;
+    public Questionnaire() {}
+
+    public Questionnaire(String id, String planId, String patientId, int painNrs, int mobilityScore, String notes) {
+        this.id = id;
+        this.planId = planId;
+        this.patientId = patientId;
+        this.painNrs = painNrs;
+        this.mobilityScore = mobilityScore;
+        this.notes = notes != null ? notes : "";
+    }
+
 
     private String getId() {
         return id;
@@ -70,14 +80,6 @@ public class Questionnaire {
 
     private String getNotes() {
         return notes;
-    }
-
-    private LocalDateTime getSubmittedAt() {
-        return submittedAt;
-    }
-
-    public RehabPlan get() {
-        return ;
     }
 
     private void setId(String id) {
@@ -104,13 +106,9 @@ public class Questionnaire {
         this.notes = notes;
     }
 
-    private void setSubmittedAt(LocalDateTime submittedAt) {
-        this.submittedAt = submittedAt;
-    }
-
-    public void set(RehabPlan ) {
-        this. = ;
-    }
+    public LocalDateTime getSubmittedAt() { return submittedAt; }
+    
+    public void setSubmittedAt(LocalDateTime submittedAt) { this.submittedAt = submittedAt; }
 
 // ----------- << class.extras@y9zhua1EQouRJDJYDOTEjw== >>
 // ----------- >>

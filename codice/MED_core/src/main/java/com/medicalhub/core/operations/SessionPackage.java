@@ -40,9 +40,14 @@ public class SessionPackage {
     // ----------- >>
     private LocalDate expiryDate;
 
-    // ----------- << attribute.annotations@vSH4helwSjCn0AI6/uSBsw== >>
-    // ----------- >>
-    private Set<Session>  = new HashSet<>();
+    public SessionPackage(String id, String patientId, String name, int totalSessions, LocalDate expiryDate) {
+        this.id = id;
+        this.patientId = patientId;
+        this.name = name;
+        this.totalSessions = Math.max(1, totalSessions);
+        this.remainingSessions = this.totalSessions;
+        this.expiryDate = expiryDate;
+    }
 
     private String getId() {
         return id;
@@ -66,10 +71,6 @@ public class SessionPackage {
 
     private LocalDate getExpiryDate() {
         return expiryDate;
-    }
-
-    public Set<Session> get() {
-        return ;
     }
 
     private void setId(String id) {
@@ -105,6 +106,7 @@ public class SessionPackage {
     public boolean isActiveOn(LocalDate date) {
     // ----------- << method.body@7/sk6OLNTb6HQT1Q0/1/bg== >>
     // ----------- >>
+    return remainingSessions > 0 && expiryDate != null && !expiryDate.isBefore(date);
     }
     /**
     * @param date
@@ -115,6 +117,11 @@ public class SessionPackage {
     public boolean consumeOne(LocalDate date) {
     // ----------- << method.body@594Z8g9ER3iGUVCQUcFaqQ== >>
     // ----------- >>
+        if (!isActiveOn(date)) {
+            return false;
+        }
+        remainingSessions--;
+        return true;
     }
     /**
     * @param extra 
@@ -123,9 +130,16 @@ public class SessionPackage {
 
     // ----------- << method.annotations@AjOu7r9JSR+m6n8+82aWMw== >>
     // ----------- >>
-    public void renew(int extra, LocalDate newExpiry) {
+    public void renew(int extraSession, LocalDate newExpiryDate) {
     // ----------- << method.body@AjOu7r9JSR+m6n8+82aWMw== >>
     // ----------- >>
+        if (extraSessions > 0) {
+            this.totalSessions += extraSessions;
+            this.remainingSessions += extraSessions;
+        }
+        if (newExpiryDate != null && (this.expiryDate == null || newExpiryDate.isAfter(this.expiryDate))) {
+            this.expiryDate = newExpiryDate;
+        }
     }
 // ----------- << class.extras@VN7FkapRQUGGXIT77MRB7g== >>
 // ----------- >>

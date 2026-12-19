@@ -34,11 +34,15 @@ public class Resource {
 
     // ----------- << attribute.annotations@TcCSGX5FSmyEONfB7U4lEQ== >>
     // ----------- >>
-    private boolean available;
+    private boolean available = true;
 
-    // ----------- << attribute.annotations@wI0PLdZER0OYOsvN8pij/A== >>
-    // ----------- >>
-    private Set<Session>  = new HashSet<>();
+    public Resource(String id, String name, String type, int capacity, boolean available) {
+        this.id = id;
+        this.name = name;
+        this.type = type;
+        this.capacity = Math.max(1, capacity);
+        this.available = available;
+    }
 
     private String getId() {
         return id;
@@ -60,9 +64,6 @@ public class Resource {
         return available;
     }
 
-    public Set<Session> get() {
-        return ;
-    }
 
     private void setId(String id) {
         this.id = id;
@@ -77,7 +78,7 @@ public class Resource {
     }
 
     private void setCapacity(int capacity) {
-        this.capacity = capacity;
+        this.capacity = Math.max(1, capacity);
     }
 
     private void setAvailable(boolean available) {

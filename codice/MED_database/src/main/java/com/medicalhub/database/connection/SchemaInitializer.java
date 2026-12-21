@@ -23,7 +23,118 @@ import java.util.List;
 
 public final class SchemaInitializer {
 
-    public static void seedDemoDataIfEmpty(MedicalHubRepository repo) {
+	private SchemaInitializer() {}
+    	
+        public static void initializeSchema(Connection conn) throws SQLException {
+            try (Statement st = conn.createStatement()) {
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS persons (
+                        id TEXT PRIMARY KEY,
+                        username TEXT UNIQUE NOT NULL,
+                        password TEXT NOT NULL,
+                        full_name TEXT NOT NULL,
+                        active INTEGER NOT NULL
+                    );
+                    """);
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS person_roles (
+                        person_id TEXT NOT NULL,
+                        role TEXT NOT NULL,
+                        fiscal_code TEXT UNIQUE,
+                        sport TEXT,
+                        assigned_doctor_id TEXT,
+                        assigned_physio_id TEXT,
+                        specialization TEXT,
+                        license_number TEXT,
+                        desk_department TEXT,
+                        admin_code TEXT,
+                        PRIMARY KEY (person_id, role),
+                        FOREIGN KEY (person_id) REFERENCES persons(id) ON DELETE CASCADE
+                    );
+                    """);
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS resources (
+                        id TEXT PRIMARY KEY,
+                        name TEXT NOT NULL,
+                        type TEXT NOT NULL,
+                        capacity INTEGER NOT NULL,
+                        available INTEGER NOT NULL
+                    );
+                    """);
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS plans (
+                        id TEXT PRIMARY KEY,
+                        patient_id TEXT NOT NULL,
+                        doctor_id TEXT NOT NULL,
+                        title TEXT NOT NULL,
+                        diagnosis TEXT,
+                        joint TEXT NOT NULL,
+                        side TEXT NOT NULL,
+                        baseline_rom REAL NOT NULL,
+                        baseline_pain INTEGER NOT NULL,
+                        baseline_strength REAL NOT NULL,
+                        pain_alert_threshold INTEGER NOT NULL,
+                        rom_drop_threshold REAL NOT NULL,
+                        status TEXT NOT NULL,
+                        previous_active_status TEXT,
+                        current_phase_index INTEGER NOT NULL,
+                        created_at TEXT NOT NULL,
+                        state_updated_at TEXT NOT NULL
+                    );
+                    """);
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS phases (
+                        id TEXT NOT NULL,
+                        plan_id TEXT NOT NULL,
+                        order_index INTEGER NOT NULL,
+                        name TEXT NOT NULL,
+                        planned_sessions INTEGER NOT NULL,
+                        completed_sessions INTEGER NOT NULL,
+                        therapies TEXT NOT NULL,
+                        target_rom REAL NOT NULL,
+                        target_pain INTEGER NOT NULL,
+                        passed INTEGER NOT NULL,
+                        PRIMARY KEY (id, plan_id),
+                        FOREIGN KEY (plan_id) REFERENCES plans(id) ON DELETE CASCADE
+                    );
+                    """);
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS exit_criteria (
+                        id TEXT NOT NULL,
+                        plan_id TEXT NOT NULL,
+                        parameter TEXT NOT NULL,
+                        operator TEXT NOT NULL,
+                        threshold REAL NOT NULL,
+                        PRIMARY KEY (id, plan_id),
+                        FOREIGN KEY (plan_id) REFERENCES plans(id) ON DELETE CASCADE
+                    );
+                    """);
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS sessions (
+                        id TEXT PRIMARY KEY,
+                        plan_id TEXT NOT NULL,
+                        phase_index INTEGER NOT NULL,
+                        patient_id TEXT NOT NULL,
+                        physio_id TEXT NOT NULL,
+                        resource_id TEXT NOT NULL,
+                        therapy_name TEXT NOT NULL,
+                        start_time TEXT NOT NULL,
+                        duration_minutes INTEGER NOT NULL,
+                        status TEXT NOT NULL,
+                        rom_flexion REAL,
+                        rom_extension REAL,
+                        pain_nrs INTEGER,
+                        lsi_percent REAL,
+                        complication_reported INTEGER NOT NULL,
+                        notes TEXT,
+                        package_id_used TEXT
+                    );
+                    """);
+            }
+        }  	
+    	
+        public static void seedDemoDataIfEmpty(MedicalHubRepository repo) {
+        	
         if (repo.findPersonByUsername("admin").isPresent()) {
             return;
         }

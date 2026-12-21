@@ -130,9 +130,87 @@ public final class SchemaInitializer {
                         package_id_used TEXT
                     );
                     """);
-            }
-        }  	
-    	
+                st.execute("""
+                        CREATE TABLE IF NOT EXISTS home_exercises (
+                            id TEXT PRIMARY KEY,
+                            patient_id TEXT NOT NULL,
+                            physio_id TEXT NOT NULL,
+                            plan_id TEXT,
+                            title TEXT NOT NULL,
+                            description TEXT,
+                            image_url TEXT,
+                            difficulty INTEGER NOT NULL,
+                            created_at TEXT NOT NULL
+                        );
+                        """);
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS session_packages (
+                            id TEXT PRIMARY KEY,
+                            patient_id TEXT NOT NULL,
+                            name TEXT NOT NULL,
+                            total_sessions INTEGER NOT NULL,
+                            remaining_sessions INTEGER NOT NULL,
+                            expiry_date TEXT NOT NULL
+                        );
+                        """);
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS questionnaires (
+                            id TEXT PRIMARY KEY,
+                            plan_id TEXT NOT NULL,
+                            patient_id TEXT NOT NULL,
+                            pain_nrs INTEGER NOT NULL,
+                            mobility_score INTEGER NOT NULL,
+                            notes TEXT,
+                            submitted_at TEXT NOT NULL
+                        );
+                        """);
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS clinical_requests (
+                            id TEXT PRIMARY KEY,
+                            type TEXT NOT NULL,
+                            plan_id TEXT NOT NULL,
+                            session_id TEXT,
+                            requester_id TEXT NOT NULL,
+                            target_assignee_id TEXT NOT NULL,
+                            motivation TEXT NOT NULL,
+                            status TEXT NOT NULL,
+                            created_at TEXT NOT NULL
+                        );
+                        """);
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS alerts (
+                            id TEXT PRIMARY KEY,
+                            plan_id TEXT NOT NULL,
+                            patient_id TEXT NOT NULL,
+                            doctor_id TEXT NOT NULL,
+                            source TEXT NOT NULL,
+                            message TEXT NOT NULL,
+                            outcome TEXT NOT NULL,
+                            created_at TEXT NOT NULL
+                        );
+                        """);
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS certificates (
+                            id TEXT PRIMARY KEY,
+                            plan_id TEXT UNIQUE NOT NULL,
+                            patient_id TEXT NOT NULL,
+                            doctor_id TEXT NOT NULL,
+                            issued_at TEXT NOT NULL,
+                            criteria_summary TEXT NOT NULL,
+                            verification_code TEXT NOT NULL
+                        );
+                        """);
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS notifications (
+                            id TEXT PRIMARY KEY,
+                            recipient_id TEXT NOT NULL,
+                            category TEXT NOT NULL,
+                            message TEXT NOT NULL,
+                            created_at TEXT NOT NULL
+                        );
+                        """);
+                }
+            }  
         public static void seedDemoDataIfEmpty(MedicalHubRepository repo) {
         	
         if (repo.findPersonByUsername("admin").isPresent()) {

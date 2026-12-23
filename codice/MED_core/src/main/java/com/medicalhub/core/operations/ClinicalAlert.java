@@ -7,6 +7,7 @@ package .com.medicalhub.core.operations;
 
 import java.util.*;
 import java.time.*;
+import java.time.LocalDateTime;
 
 
 import .com.medicalhub.core.clinical.RehabPlan;
@@ -16,6 +17,19 @@ import .com.medicalhub.core.clinical.RehabPlan;
 // ----------- << class.annotations@nk3QNyxLQpWuP+Fc0FU/xQ== >>
 // ----------- >>
 public class ClinicalAlert {
+    APERTO("Aperto"),
+        NESSUNA_AZIONE("Chiuso - Nessuna azione"),
+        SOSPENSIONE_PIANO("Chiuso - Piano sospeso");
+        private final String label;
+
+        Outcome(String label) {
+            this.label = label;
+        }
+
+        public String getLabel() {
+            return label;
+        }
+    }
     // ----------- << attribute.annotations@Bxb3DnpGS4ueBtER8hoCmA== >>
     // ----------- >>
     private String id;
@@ -42,11 +56,20 @@ public class ClinicalAlert {
 
     // ----------- << attribute.annotations@Mf/DjiYZQoWk5SbAk1z3cA== >>
     // ----------- >>
-    private Outcome outcome;
+    private Outcome outcome = Outcome.APERTO;
 
     // ----------- << attribute.annotations@6OA9KN/RRJqH+11nHWtPhA== >>
     // ----------- >>
-    private RehabPlan ;
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    public ClinicalAlert(String id, String planId, String patientId, String doctorId, String source, String message) {
+        this.id = id;
+        this.planId = planId;
+        this.patientId = patientId;
+        this.doctorId = doctorId;
+        this.source = source;
+        this.message = message;
+    }
 
     private String getId() {
         return id;
@@ -74,10 +97,6 @@ public class ClinicalAlert {
 
     private Outcome getOutcome() {
         return outcome;
-    }
-
-    public RehabPlan get() {
-        return ;
     }
 
     private void setId(String id) {
@@ -117,6 +136,15 @@ public class ClinicalAlert {
     public boolean isOpen() {
     // ----------- << method.body@Ysq8oYozQD65taCxJrY9mA== >>
     // ----------- >>
+        return outcome == Outcome.APERTO;
+    }
+
+    public LocalDateTime getCreatedAt() { 
+        return createdAt; 
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) { 
+        this.createdAt = createdAt; 
     }
 // ----------- << class.extras@nk3QNyxLQpWuP+Fc0FU/xQ== >>
 // ----------- >>

@@ -16,6 +16,39 @@ import .com.medicalhub.core.clinical.RehabPlan;
 // ----------- << class.annotations@OKpNJvvaQFSEHbG3CMtS5g== >>
 // ----------- >>
 public class ClinicalRequest {
+
+    public enum Type {
+        DELETE_PLAN("Cancellazione Piano"),
+        DELETE_SESSION("Cancellazione Seduta"),
+        MODIFY_PLAN("Modifica Protocollo Piano");
+
+        private final String label;
+
+        Type(String label) {
+            this.label = label;
+        }
+
+        public String getLabel() {
+            return label;
+        }
+    }
+
+    public enum Status {
+        PENDING("In attesa"),
+        APPROVED("Approvata"),
+        REJECTED("Rifiutata");
+
+        private final String label;
+
+        Status(String label) {
+            this.label = label;
+        }
+
+        public String getLabel() {
+            return label;
+        }
+    }
+
     // ----------- << attribute.annotations@2ZpKZ5u7Tz2JL889K3QKIg== >>
     // ----------- >>
     private String id;
@@ -46,11 +79,21 @@ public class ClinicalRequest {
 
     // ----------- << attribute.annotations@SLrGAPqyTZObqiIEvR1mTQ== >>
     // ----------- >>
-    private Status status;
+    private Status status = Status.PENDING;
 
     // ----------- << attribute.annotations@Ml1w2CI9REmAyGt/6vyZ7g== >>
     // ----------- >>
-    private RehabPlan ;
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    public ClinicalRequest(String id, Type type, String planId, String sessionId, String requesterId, String targetAssigneeId, String motivation) {
+        this.id = id;
+        this.type = type;
+        this.planId = planId;
+        this.sessionId = sessionId;
+        this.requesterId = requesterId;
+        this.targetAssigneeId = targetAssigneeId;
+        this.motivation = motivation;
+    }
 
     private String getId() {
         return id;
@@ -84,9 +127,10 @@ public class ClinicalRequest {
         return status;
     }
 
-    public RehabPlan get() {
-        return ;
+    public LocalDateTime getCreatedAt() { 
+        return createdAt; 
     }
+
 
     private void setId(String id) {
         this.id = id;
@@ -120,8 +164,8 @@ public class ClinicalRequest {
         this.status = status;
     }
 
-    public void set(RehabPlan ) {
-        this. = ;
+    public void setCreatedAt(LocalDateTime createdAt) { 
+        this.createdAt = createdAt; 
     }
 
 // ----------- << class.extras@OKpNJvvaQFSEHbG3CMtS5g== >>

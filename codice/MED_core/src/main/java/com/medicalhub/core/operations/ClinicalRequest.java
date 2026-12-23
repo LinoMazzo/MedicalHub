@@ -3,13 +3,13 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.operations;
+package com.medicalhub.core.operations;
 
 import java.util.*;
 import java.time.*;
 
 
-import .com.medicalhub.core.clinical.RehabPlan;
+import com.medicalhub.core.clinical.RehabPlan;
 // ----------- << imports@OKpNJvvaQFSEHbG3CMtS5g== >>
 // ----------- >>
 

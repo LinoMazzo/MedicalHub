@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package com.medicalhub.core.model.identity;
+package com.medicalhub.core.identity;
 
 import java.util.Collection;
 import java.util.Collections;

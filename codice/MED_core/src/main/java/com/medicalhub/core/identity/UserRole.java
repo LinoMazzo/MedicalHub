@@ -3,91 +3,61 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.identity;
+package com.medicalhub.core.model.identity;
 
 import java.util.*;
 import java.time.*;
 
-import com.fasterxml.jackson.annotation.*;
 
-
-// ----------- << imports@9w0/4NSEQjCzBTce/zBUAQ== >>
-// ----------- >>
-
-@JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        property = "type"
-)
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = PatientRole.class, name = "patientRole"),
-        @JsonSubTypes.Type(value = DoctorRole.class, name = "doctorRole"),
-        @JsonSubTypes.Type(value = PhysioRole.class, name = "physioRole"),
-        @JsonSubTypes.Type(value = SecretaryRole.class, name = "secretaryRole"),
-        @JsonSubTypes.Type(value = AdminRole.class, name = "adminRole")
-})
 // ----------- << class.annotations@9w0/4NSEQjCzBTce/zBUAQ== >>
 // ----------- >>
 public abstract class UserRole {
     // ----------- << attribute.annotations@SKGEcfaoSBC/+PuSGnzPaA== >>
     // ----------- >>
-    private Role roleType;
+    private final Role roleType;
 
-    // ----------- << attribute.annotations@pfU4TzCORG6AaFz37aTIug== >>
-    // ----------- >>
-    private Persona ;
+    protected UserRole(Role roleType) {
+        this.roleType = Objects.requireNonNull(roleType, "Tipo ruolo obbligatorio");
+    }
+
+    public abstract String getSummary(Persona player);
+
 
     private Role getRoleType() {
         return roleType;
     }
 
-    public Persona get() {
-        return ;
-    }
-
-    private void setRoleType(Role roleType) {
-        this.roleType = roleType;
-    }
-
-    public void set(Persona ) {
-        this. = ;
-    }
-
-    // ----------- << method.annotations@OUdak1w3TRCEH/tigwgd2A== >>
-    // ----------- >>
-    public Role getRoleType() {
-    // ----------- << method.body@OUdak1w3TRCEH/tigwgd2A== >>
-    // ----------- >>
-    }
     /**
     * @param player
     */
 
-    // ----------- << method.annotations@yo4/5pZzSt6FkuGCzD0/RA== >>
-    // ----------- >>
-    public abstract String getSummary(Persona player);
     // ----------- << method.annotations@zDvkNtVsTNCCKomjkfTO+g== >>
     // ----------- >>
     public boolean canCreateStaff() {
     // ----------- << method.body@zDvkNtVsTNCCKomjkfTO+g== >>
     // ----------- >>
+        return false;
     }
     // ----------- << method.annotations@ogjBvXwqQQmlDW+jwz3iig== >>
     // ----------- >>
     public boolean canManagePlans() {
     // ----------- << method.body@ogjBvXwqQQmlDW+jwz3iig== >>
     // ----------- >>
+        return false;
     }
     // ----------- << method.annotations@JT31yN8yRPyavaRU1RK9Dg== >>
     // ----------- >>
     public boolean canBookSessions() {
     // ----------- << method.body@JT31yN8yRPyavaRU1RK9Dg== >>
     // ----------- >>
+        return false;
     }
     // ----------- << method.annotations@CcoM479xQ32qCJEJi7E5QQ== >>
     // ----------- >>
     public boolean canAccessDatabase() {
     // ----------- << method.body@CcoM479xQ32qCJEJi7E5QQ== >>
     // ----------- >>
+        return false;
     }
     /**
     * @param planCleared
@@ -98,6 +68,28 @@ public abstract class UserRole {
     public boolean canViewCertificate(boolean planCleared) {
     // ----------- << method.body@dwXN5Ws0Qr+MC9uOOjChZg== >>
     // ----------- >>
+        return false;
+    }
+
+        
+    public boolean canRescheduleRestricted() { 
+        return false; 
+    }
+
+    public boolean canRescheduleUnrestricted() { 
+        return false; 
+    }
+
+    public boolean canDeleteSessions() { 
+        return false; 
+    }
+
+    public boolean canAssignExercises() { 
+        return false; 
+    }
+
+    public boolean canManagePackages() { 
+        return false;
     }
 // ----------- << class.extras@9w0/4NSEQjCzBTce/zBUAQ== >>
 // ----------- >>

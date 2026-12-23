@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.identity;
+package com.medicalhub.core.model.identity;
 
 import java.util.*;
 import java.time.*;
@@ -23,6 +23,12 @@ public class PhysioRole extends UserRole {
     // ----------- << attribute.annotations@/x7tNgrlQSCPheZy9r3FWw== >>
     // ----------- >>
     private String licenseNumber;
+
+    public PhysioRole(String specialization, String licenseNumber) {
+        super(Role.PHYSIO);
+        this.specialization = specialization != null ? specialization.trim() : "";
+        this.licenseNumber = licenseNumber != null ? licenseNumber.trim() : "";
+    }
 
     private String getSpecialization() {
         return specialization;
@@ -50,24 +56,28 @@ public class PhysioRole extends UserRole {
     public String getSummary(Persona player) {
     // ----------- << method.body@4KniQbOpT/6/2crIxY8V7g== >>
     // ----------- >>
+        return "Fisioterapista " + player.getFullName() + (specialization.isBlank() ? "" : " (" + specialization + ")");
     }
     // ----------- << method.annotations@aL+4ciOEQ7+G/SeVHiCP3w== >>
     // ----------- >>
     public boolean canBookSessions() {
     // ----------- << method.body@aL+4ciOEQ7+G/SeVHiCP3w== >>
     // ----------- >>
+        return true;
     }
     // ----------- << method.annotations@/fN3s5+gTHaAV73r9fizNA== >>
     // ----------- >>
     public boolean canDeleteSessions() {
     // ----------- << method.body@/fN3s5+gTHaAV73r9fizNA== >>
     // ----------- >>
+        return true;
     }
     // ----------- << method.annotations@TKADMfblRw2XVBYZD5/vLg== >>
     // ----------- >>
     public boolean canAssignExercises() {
     // ----------- << method.body@TKADMfblRw2XVBYZD5/vLg== >>
     // ----------- >>
+        return true;
     }
 // ----------- << class.extras@Q2y9an2HQRiRvN03fZBgRQ== >>
 // ----------- >>

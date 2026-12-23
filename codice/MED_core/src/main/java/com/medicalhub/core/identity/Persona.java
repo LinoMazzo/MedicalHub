@@ -3,14 +3,15 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.identity;
+package com.medicalhub.core.model.identity;
 
-import java.util.*;
-import java.time.*;
-
-
-import .com.medicalhub.core.clinical.RehabPlan;
-import .com.medicalhub.core.clinical.Session;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
 // ----------- << imports@WoBmtb8GRaCAFh4Zd6YCGg== >>
 // ----------- >>
 
@@ -35,176 +36,162 @@ public class Persona {
 
     // ----------- << attribute.annotations@L30VtEhURoKDvHzRw1tr4Q== >>
     // ----------- >>
-    private boolean active;
+    private boolean active = true;
 
     // ----------- << attribute.annotations@H+e0F8X7TzuaAhjETHBcxg== >>
     // ----------- >>
-    private Map<Role, UserRole> roles;
+    private final Map<Role, UserRole> roles = new LinkedHashMap<>();
 
-    // ----------- << attribute.annotations@3CLsDHjMSNCtP/LHY6P/aw== >>
-    // ----------- >>
-    private Set<UserRole>  = new HashSet<>();
+    public Persona(String id, String username, String password, String fullName, UserRole initialRole) {
+        this.id = Objects.requireNonNull(id, "ID obbligatorio");
+        this.username = Objects.requireNonNull(username, "Username obbligatorio");
+        this.password = Objects.requireNonNull(password, "Password obbligatoria");
+        this.fullName = Objects.requireNonNull(fullName, "Nome completo obbligatorio");
+        if (initialRole != null) {
+            addRole(initialRole);
+        }
+    }
 
-    // ----------- << attribute.annotations@M/Y9Vs45TXOSLO0kMZ8YyQ== >>
-    // ----------- >>
-    private Set<RehabPlan>  = new HashSet<>();
-
-    // ----------- << attribute.annotations@jcnF/ZKIQiqijbwQL0ZzRw== >>
-    // ----------- >>
-    private Set<Session>  = new HashSet<>();
-
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getUsername() {
+    public String getUsername() {
         return username;
     }
 
-    private String getPassword() {
+    public String getPassword() {
         return password;
     }
 
-    private String getFullName() {
+    public String getFullName() {
         return fullName;
     }
 
-    private boolean isActive() {
+    public boolean isActive() {
         return active;
     }
 
-    private Map<Role, UserRole> getRoles() {
-        return roles;
-    }
-
-    public Set<UserRole> get() {
-        return ;
-    }
-
-    public Set<RehabPlan> get() {
-        return ;
-    }
-
-    public Set<Session> get() {
-        return ;
-    }
-
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setUsername(String username) {
+    public void setUsername(String username) {
         this.username = username;
     }
 
-    private void setPassword(String password) {
+    public void setPassword(String password) {
         this.password = password;
     }
 
-    private void setFullName(String fullName) {
+    public void setFullName(String fullName) {
         this.fullName = fullName;
     }
 
-    private void setActive(boolean active) {
+    public void setActive(boolean active) {
         this.active = active;
     }
 
-    private void setRoles(Map<Role, UserRole> roles) {
-        this.roles = roles;
-    }
-
-    /**
-    * @param role
-    */
-
-    // ----------- << method.annotations@825/LVcYSg+1jJkTITq1lw== >>
-    // ----------- >>
-    public void addRole(UserRole role) {
-    // ----------- << method.body@825/LVcYSg+1jJkTITq1lw== >>
-    // ----------- >>
-    }
-    /**
-    * @param roleType
-    */
-
-    // ----------- << method.annotations@QtOAEgfjQwS9PgyiepMA3A== >>
-    // ----------- >>
-    public boolean removeRole(Role roleType) {
-    // ----------- << method.body@QtOAEgfjQwS9PgyiepMA3A== >>
-    // ----------- >>
-    }
-    /**
-    * @param roleType
-    */
-
-    // ----------- << method.annotations@jalFoMdXQbuPn4eMgIJ/gg== >>
-    // ----------- >>
-    public boolean hasRole(Role roleType) {
-    // ----------- << method.body@jalFoMdXQbuPn4eMgIJ/gg== >>
-    // ----------- >>
-    }
-    /**
-    * @param roleClass
-    */
-
-    // ----------- << method.annotations@rwX8BxyPSz2FfFhhvIMT0w== >>
-    // ----------- >>
-    public Optional<T> getRole(Class roleClass) {
-    // ----------- << method.body@rwX8BxyPSz2FfFhhvIMT0w== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@b4XvEDFFTnG0ROTeJVSpPQ== >>
-    // ----------- >>
-    public Collection<UserRole> getRoles() {
-    // ----------- << method.body@b4XvEDFFTnG0ROTeJVSpPQ== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@QZMEJiJ5Tii64BwBGo99+Q== >>
-    // ----------- >>
-    public Role getRole() {
-    // ----------- << method.body@QZMEJiJ5Tii64BwBGo99+Q== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@jrHWkz9iQ6uw95sgLqDuzg== >>
-    // ----------- >>
-    public String getSummary() {
-    // ----------- << method.body@jrHWkz9iQ6uw95sgLqDuzg== >>
-    // ----------- >>
-    }
     // ----------- << method.annotations@Ap8GWa4NTM6AfUR8+bjX/A== >>
     // ----------- >>
     public boolean canCreateStaff() {
     // ----------- << method.body@Ap8GWa4NTM6AfUR8+bjX/A== >>
+        return roles.values().stream().anyMatch(UserRole::canCreateStaff);
     // ----------- >>
     }
+
     // ----------- << method.annotations@oyVGew2lQ9atNnfommfF/g== >>
     // ----------- >>
     public boolean canManagePlans() {
     // ----------- << method.body@oyVGew2lQ9atNnfommfF/g== >>
+        return roles.values().stream().anyMatch(UserRole::canManagePlans);
     // ----------- >>
     }
+
     // ----------- << method.annotations@xcnqXMSLT3qAIDF+lhpaVQ== >>
     // ----------- >>
     public boolean canBookSessions() {
     // ----------- << method.body@xcnqXMSLT3qAIDF+lhpaVQ== >>
+        return roles.values().stream().anyMatch(UserRole::canBookSessions);
     // ----------- >>
     }
+
     // ----------- << method.annotations@lpdQYeNcQ+acA7lWnxXigA== >>
     // ----------- >>
     public boolean canAccessDatabase() {
     // ----------- << method.body@lpdQYeNcQ+acA7lWnxXigA== >>
+        return roles.values().stream().anyMatch(UserRole::canAccessDatabase);
     // ----------- >>
     }
+
     /**
     * @param planCleared
     */
-
     // ----------- << method.annotations@Vng/JtE+TnqdELB/64f41A== >>
     // ----------- >>
     public boolean canViewCertificate(boolean planCleared) {
     // ----------- << method.body@Vng/JtE+TnqdELB/64f41A== >>
+        return roles.values().stream().anyMatch(r -> r.canViewCertificate(planCleared));
     // ----------- >>
     }
+
 // ----------- << class.extras@WoBmtb8GRaCAFh4Zd6YCGg== >>
+    public void addRole(UserRole role) {
+        Objects.requireNonNull(role, "Ruolo obbligatorio");
+        roles.put(role.getRoleType(), role);
+    }
+
+    public boolean removeRole(Role roleType) {
+        if (roles.size() <= 1) {
+            throw new IllegalStateException("Una persona deve avere almeno un ruolo.");
+        }
+        return roles.remove(roleType) != null;
+    }
+
+    public boolean hasRole(Role roleType) {
+        return roles.containsKey(roleType);
+    }
+
+    public <T extends UserRole> Optional<T> getRole(Class<T> roleClass) {
+        return roles.values().stream()
+                .filter(roleClass::isInstance)
+                .map(roleClass::cast)
+                .findFirst();
+    }
+
+    public Collection<UserRole> getRoles() {
+        return Collections.unmodifiableCollection(roles.values());
+    }
+
+    public Role getRole() {
+        return roles.keySet().stream().findFirst()
+                .orElseThrow(() -> new IllegalStateException("Nessun ruolo assegnato."));
+    }
+
+    public String getSummary() {
+        return roles.values().stream()
+                .map(r -> r.getSummary(this))
+                .collect(Collectors.joining(" · "));
+    }
+
+    public boolean canRescheduleRestricted() {
+        return roles.values().stream().anyMatch(UserRole::canRescheduleRestricted);
+    }
+
+    public boolean canRescheduleUnrestricted() {
+        return roles.values().stream().anyMatch(UserRole::canRescheduleUnrestricted);
+    }
+
+    public boolean canDeleteSessions() {
+        return roles.values().stream().anyMatch(UserRole::canDeleteSessions);
+    }
+
+    public boolean canAssignExercises() {
+        return roles.values().stream().anyMatch(UserRole::canAssignExercises);
+    }
+
+    public boolean canManagePackages() {
+        return roles.values().stream().anyMatch(UserRole::canManagePackages);
+    }
 // ----------- >>
 }

@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.identity;
+package com.medicalhub.core.model.identity;
 
 import java.util.*;
 import java.time.*;
@@ -19,6 +19,13 @@ public class SecretaryRole extends UserRole {
     // ----------- << attribute.annotations@wxk4pRn3Tp+XKYhxPBibQg== >>
     // ----------- >>
     private String deskDepartment;
+
+    public SecretaryRole(String deskDepartment) {
+        super(Role.SECRETARY);
+        this.deskDepartment = (deskDepartment != null && !deskDepartment.isBlank())
+                ? deskDepartment.trim()
+                : "Accettazione";
+    }
 
     private String getDeskDepartment() {
         return deskDepartment;
@@ -38,25 +45,50 @@ public class SecretaryRole extends UserRole {
     public String getSummary(Persona player) {
     // ----------- << method.body@BU2IfwKgSQS1snOw3pJGtA== >>
     // ----------- >>
+        return "Segreteria: " + player.getFullName() + " (" + deskDepartment + ")";
     }
     // ----------- << method.annotations@ZKpDLkt8SkG5wVKyNvj6tw== >>
     // ----------- >>
     public boolean canBookSessions() {
     // ----------- << method.body@ZKpDLkt8SkG5wVKyNvj6tw== >>
     // ----------- >>
+        return true;
     }
     // ----------- << method.annotations@hhZEs9/qSiqBRLk1XRwxlg== >>
     // ----------- >>
     public boolean canManagePackages() {
     // ----------- << method.body@hhZEs9/qSiqBRLk1XRwxlg== >>
     // ----------- >>
+        return true;
     }
     // ----------- << method.annotations@qr3AWmqZQEqFA5uWisFGYw== >>
     // ----------- >>
     public boolean canAccessDatabase() {
     // ----------- << method.body@qr3AWmqZQEqFA5uWisFGYw== >>
     // ----------- >>
+        return true;
     }
+
+    public boolean canRescheduleRestricted() { 
+        return true; 
+    }
+
+    public boolean canAccessDatabase() { 
+        return true; 
+    }
+
+    public boolean canViewCertificate(boolean planCleared) { 
+        return true; 
+    }
+
+    public String getDeskDepartment() { 
+        return deskDepartment; 
+    }
+
+    public void setDeskDepartment(String deskDepartment) { 
+        this.deskDepartment = deskDepartment; 
+    }
+
 // ----------- << class.extras@AF9o+WKMQAKL4JIVOXar4Q== >>
 // ----------- >>
 }

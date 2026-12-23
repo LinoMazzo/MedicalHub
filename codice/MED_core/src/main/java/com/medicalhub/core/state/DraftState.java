@@ -8,9 +8,9 @@ package com.medicalhub.core.state;
 import java.util.*;
 import java.time.*;
 import com.medicalhub.core.exception.InvalidPlanStateException;
-import com.medicalhub.core.model.clinical.PlanStatus;
-import com.medicalhub.core.model.clinical.RehabPhase;
-import com.medicalhub.core.model.clinical.RehabPlan;
+import com.medicalhub.core.clinical.PlanStatus;
+import com.medicalhub.core.clinical.RehabPhase;
+import com.medicalhub.core.clinical.RehabPlan;
 
 
 // ----------- << imports@Ukee1ZPhSKyzzduldh5JJQ== >>

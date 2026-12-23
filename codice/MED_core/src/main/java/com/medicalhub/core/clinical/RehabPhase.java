@@ -83,11 +83,11 @@ public class RehabPhase {
 		return orderIndex;
 	}
 
-	private String getName() {
+	public String getName() {
 		return name;
 	}
 
-	private int getPlannedSessions() {
+	public int getPlannedSessions() {
 		return plannedSessions;
 	}
 
@@ -123,7 +123,7 @@ public class RehabPhase {
 		this.name = name;
 	}
 
-	private void setPlannedSessions(int plannedSessions) {
+	public void setPlannedSessions(int plannedSessions) {
 		this.plannedSessions = plannedSessions;
 	}
 
@@ -143,7 +143,7 @@ public class RehabPhase {
 		this.targetPain = targetPain;
 	}
 
-	private void setPassed(boolean passed) {
+	public void setPassed(boolean passed) {
 		this.passed = passed;
 	}
 	

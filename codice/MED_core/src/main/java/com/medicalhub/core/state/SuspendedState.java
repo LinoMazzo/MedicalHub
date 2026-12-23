@@ -5,8 +5,8 @@
 */
 package com.medicalhub.core.state;
 
-import com.medicalhub.core.model.clinical.PlanStatus;
-import com.medicalhub.core.model.clinical.RehabPlan;
+import com.medicalhub.core.clinical.PlanStatus;
+import com.medicalhub.core.clinical.RehabPlan;
 import java.util.*;
 import java.time.*;
 

@@ -107,133 +107,142 @@ public class RehabPlan {
         return phases.stream().mapToInt(RehabPhase::getPlannedSessions).sum();
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    private String getDoctorId() {
+    public String getDoctorId() {
         return doctorId;
     }
 
-    private String getTitle() {
+    public String getTitle() {
         return title;
     }
 
-    private String getDiagnosis() {
+    public String getDiagnosis() {
         return diagnosis;
     }
 
-    private String getJoint() {
+    public String getJoint() {
         return joint;
     }
 
-    private String getSide() {
+    public String getSide() {
         return side;
     }
 
-    private double getBaselineRom() {
+    public double getBaselineRom() {
         return baselineRom;
     }
 
-    private int getBaselinePain() {
+    public int getBaselinePain() {
         return baselinePain;
     }
 
-    private double getBaselineStrength() {
+    public double getBaselineStrength() {
         return baselineStrength;
     }
 
-    private int getPainAlertThreshold() {
+    public int getPainAlertThreshold() {
         return painAlertThreshold;
     }
 
-    private double getRomDropThreshold() {
+    public double getRomDropThreshold() {
         return romDropThreshold;
     }
 
-    private PlanStatus getStatus() {
+    public PlanStatus getStatus() {
         return status;
     }
 
-    private int getCurrentPhaseIndex() {
+    public int getCurrentPhaseIndex() {
         return currentPhaseIndex;
     }
 
-    private List<RehabPhase> getPhases() {
+    public List<RehabPhase> getPhases() {
         return phases;
     }
 
-    private List<ExitCriterion> getExitCriteria() {
+    public List<ExitCriterion> getExitCriteria() {
         return exitCriteria;
     }
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setPatientId(String patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 
-    private void setDoctorId(String doctorId) {
+    public void setDoctorId(String doctorId) {
         this.doctorId = doctorId;
     }
 
-    private void setTitle(String title) {
+    public void setTitle(String title) {
         this.title = title;
     }
 
-    private void setDiagnosis(String diagnosis) {
+    public void setDiagnosis(String diagnosis) {
         this.diagnosis = diagnosis;
     }
 
-    private void setJoint(String joint) {
+    public void setJoint(String joint) {
         this.joint = joint;
     }
 
-    private void setSide(String side) {
+    public void setSide(String side) {
         this.side = side;
     }
 
-    private void setBaselineRom(double baselineRom) {
+    public void setBaselineRom(double baselineRom) {
         this.baselineRom = baselineRom;
     }
 
-    private void setBaselinePain(int baselinePain) {
+    public void setBaselinePain(int baselinePain) {
         this.baselinePain = baselinePain;
     }
 
-    private void setBaselineStrength(double baselineStrength) {
+    public void setBaselineStrength(double baselineStrength) {
         this.baselineStrength = baselineStrength;
     }
 
-    private void setPainAlertThreshold(int painAlertThreshold) {
+    public void setPainAlertThreshold(int painAlertThreshold) {
         this.painAlertThreshold = painAlertThreshold;
     }
 
-    private void setRomDropThreshold(double romDropThreshold) {
+    public void setRomDropThreshold(double romDropThreshold) {
         this.romDropThreshold = romDropThreshold;
     }
 
-    private void setStatus(PlanStatus status) {
+    public void setStatus(PlanStatus status) {
         this.status = status;
     }
 
-    private void setCurrentPhaseIndex(int currentPhaseIndex) {
+    public void setCurrentPhaseIndex(int currentPhaseIndex) {
         this.currentPhaseIndex = currentPhaseIndex;
     }
 
-    private void setPhases(List<RehabPhase> phases) {
+    public void setPhases(List<RehabPhase> phases) {
         this.phases = phases;
     }
 
-    private void setExitCriteria(List<ExitCriterion> exitCriteria) {
+    public void setExitCriteria(List<ExitCriterion> exitCriteria) {
         this.exitCriteria = exitCriteria;
     }
+    
+    public void setPreviousActiveStatus(PlanStatus previousActiveStatus) { 
+    	this.previousActiveStatus = previousActiveStatus; 
+    }
+
+    public PlanStatus getPreviousActiveStatus() { 
+    	return previousActiveStatus; 
+    }
+
     
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

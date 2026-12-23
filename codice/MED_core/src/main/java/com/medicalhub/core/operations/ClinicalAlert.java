@@ -3,20 +3,22 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.operations;
+package com.medicalhub.core.operations;
 
 import java.util.*;
 import java.time.*;
 import java.time.LocalDateTime;
 
 
-import .com.medicalhub.core.clinical.RehabPlan;
+import com.medicalhub.core.clinical.RehabPlan;
 // ----------- << imports@nk3QNyxLQpWuP+Fc0FU/xQ== >>
 // ----------- >>
 
 // ----------- << class.annotations@nk3QNyxLQpWuP+Fc0FU/xQ== >>
 // ----------- >>
 public class ClinicalAlert {
+	
+	public enum Outcome {
     APERTO("Aperto"),
         NESSUNA_AZIONE("Chiuso - Nessuna azione"),
         SOSPENSIONE_PIANO("Chiuso - Piano sospeso");
@@ -125,10 +127,6 @@ public class ClinicalAlert {
 
     private void setOutcome(Outcome outcome) {
         this.outcome = outcome;
-    }
-
-    public void set(RehabPlan ) {
-        this. = ;
     }
 
     // ----------- << method.annotations@Ysq8oYozQD65taCxJrY9mA== >>

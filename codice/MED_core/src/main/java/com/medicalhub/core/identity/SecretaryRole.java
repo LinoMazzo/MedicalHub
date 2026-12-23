@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package com.medicalhub.core.model.identity;
+package com.medicalhub.core.identity;
 
 import java.util.*;
 import java.time.*;
@@ -73,20 +73,8 @@ public class SecretaryRole extends UserRole {
         return true; 
     }
 
-    public boolean canAccessDatabase() { 
-        return true; 
-    }
-
     public boolean canViewCertificate(boolean planCleared) { 
         return true; 
-    }
-
-    public String getDeskDepartment() { 
-        return deskDepartment; 
-    }
-
-    public void setDeskDepartment(String deskDepartment) { 
-        this.deskDepartment = deskDepartment; 
     }
 
 // ----------- << class.extras@AF9o+WKMQAKL4JIVOXar4Q== >>

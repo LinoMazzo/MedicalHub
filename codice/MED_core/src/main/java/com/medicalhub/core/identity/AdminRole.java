@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.identity;
+package com.medicalhub.core.identity;
 
 import java.util.*;
 import java.time.*;
@@ -97,13 +97,7 @@ public class AdminRole extends UserRole {
     public boolean canManagePackages() { 
         return true; 
     }
-
-    @Override
-    public boolean canAccessDatabase() { 
-        return true; 
-    }
-
-    public String getAdminCodeUsed() { return adminCodeUsed; }
+    
     public void setAdminCodeUsed(String adminCodeUsed) { this.adminCodeUsed = adminCodeUsed; }
 // ----------- << class.extras@PPdvGCLkSG+0X2L4YsFBIw== >>
 // ----------- >>

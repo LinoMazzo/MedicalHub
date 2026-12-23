@@ -3,13 +3,13 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.operations;
+package com.medicalhub.core.operations;
 
 import java.util.*;
 import java.time.*;
 
 
-import .com.medicalhub.core.clinical.Session;
+import com.medicalhub.core.clinical.Session;
 // ----------- << imports@VN7FkapRQUGGXIT77MRB7g== >>
 // ----------- >>
 
@@ -133,9 +133,9 @@ public class SessionPackage {
     public void renew(int extraSession, LocalDate newExpiryDate) {
     // ----------- << method.body@AjOu7r9JSR+m6n8+82aWMw== >>
     // ----------- >>
-        if (extraSessions > 0) {
-            this.totalSessions += extraSessions;
-            this.remainingSessions += extraSessions;
+        if (extraSession > 0) {
+            this.totalSessions += extraSession;
+            this.remainingSessions += extraSession;
         }
         if (newExpiryDate != null && (this.expiryDate == null || newExpiryDate.isAfter(this.expiryDate))) {
             this.expiryDate = newExpiryDate;

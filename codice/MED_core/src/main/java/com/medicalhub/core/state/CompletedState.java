@@ -4,11 +4,9 @@
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
 package com.medicalhub.core.state;
+import com.medicalhub.core.clinical.PlanStatus;
+import com.medicalhub.core.clinical.RehabPlan;
 
-import java.util.*;
-import com.medicalhub.core.model.clinical.PlanStatus;
-import com.medicalhub.core.model.clinical.RehabPlan;
-import java.time.*;
 
 
 

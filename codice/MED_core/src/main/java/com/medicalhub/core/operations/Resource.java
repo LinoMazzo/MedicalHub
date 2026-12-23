@@ -3,7 +3,15 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package com.medicalhub.core.operations;
+package .com.medicalhub.core.operations;
+
+import java.util.*;
+import java.time.*;
+
+
+import .com.medicalhub.core.clinical.Session;
+// ----------- << imports@8c9ZTYM2S8S9PlzcHEgKMQ== >>
+// ----------- >>
 
 // ----------- << class.annotations@8c9ZTYM2S8S9PlzcHEgKMQ== >>
 // ----------- >>
@@ -26,21 +34,11 @@ public class Resource {
 
     // ----------- << attribute.annotations@TcCSGX5FSmyEONfB7U4lEQ== >>
     // ----------- >>
-    private boolean available = true;
+    private boolean available;
 
     // ----------- << attribute.annotations@wI0PLdZER0OYOsvN8pij/A== >>
     // ----------- >>
-    
-    public Resource() {}
-
-    public Resource(String id, String name, String type, int capacity, boolean available) {
-        this.id = id;
-        this.name = name;
-        this.type = type;
-        this.capacity = Math.max(1, capacity);
-        this.available = available;
-    }
-
+    private Set<Session>  = new HashSet<>();
 
     private String getId() {
         return id;
@@ -62,6 +60,10 @@ public class Resource {
         return available;
     }
 
+    public Set<Session> get() {
+        return ;
+    }
+
     private void setId(String id) {
         this.id = id;
     }
@@ -75,7 +77,7 @@ public class Resource {
     }
 
     private void setCapacity(int capacity) {
-    	this.capacity = Math.max(1, capacity);
+        this.capacity = capacity;
     }
 
     private void setAvailable(boolean available) {

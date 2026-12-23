@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.observer;
+package com.medicalhub.core.observer;
 
 import java.util.*;
 import java.time.*;
@@ -18,22 +18,13 @@ import java.time.*;
 public class PatientReminderNotifier {
     // ----------- << attribute.annotations@rt2q7fmIQ9G2GUqnBDf0pg== >>
     // ----------- >>
-    private List<ClinicalEventListener> listeners;
+	private final List<ClinicalEventListener> listeners = new ArrayList<>();
 
     // ----------- << attribute.annotations@ZTgnPQl5TruVZWvXvaidgw== >>
     // ----------- >>
-    private Set<ClinicalEventListener>  = new HashSet<>();
 
     private List<ClinicalEventListener> getListeners() {
         return listeners;
-    }
-
-    public Set<ClinicalEventListener> get() {
-        return ;
-    }
-
-    private void setListeners(List<ClinicalEventListener> listeners) {
-        this.listeners = listeners;
     }
 
     /**
@@ -42,9 +33,10 @@ public class PatientReminderNotifier {
 
     // ----------- << method.annotations@90AigDw2Ra2LAb4bsICJGg== >>
     // ----------- >>
-    public void addListener(ClinicalEventListener l) {
-    // ----------- << method.body@90AigDw2Ra2LAb4bsICJGg== >>
-    // ----------- >>
+    public void addListener(ClinicalEventListener listener) {
+        if (listener != null && !listeners.contains(listener)) {
+            listeners.add(listener);
+        }
     }
     /**
     * @param l
@@ -52,9 +44,8 @@ public class PatientReminderNotifier {
 
     // ----------- << method.annotations@Ih2SrPqAR7CbuN4FDoLDsA== >>
     // ----------- >>
-    public void removeListener(ClinicalEventListener l) {
-    // ----------- << method.body@Ih2SrPqAR7CbuN4FDoLDsA== >>
-    // ----------- >>
+    public void removeListener(ClinicalEventListener listener) {
+        listeners.remove(listener);
     }
     /**
     * @param userId 
@@ -64,9 +55,10 @@ public class PatientReminderNotifier {
 
     // ----------- << method.annotations@tCAeGq5GT5a1uzj1pe8TpQ== >>
     // ----------- >>
-    public void notifyUser(String userId, String cat, String msg) {
-    // ----------- << method.body@tCAeGq5GT5a1uzj1pe8TpQ== >>
-    // ----------- >>
+    public void notifyUser(String userId, String category, String message) {
+        for (ClinicalEventListener listener : listeners) {
+            listener.onNotification(userId, category, message);
+        }
     }
 // ----------- << class.extras@SS76XNKDS+qrYq9iG4etBA== >>
 // ----------- >>

@@ -3,9 +3,11 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.state;
+package com.medicalhub.core.state;
 
 import java.util.*;
+import com.medicalhub.core.model.clinical.PlanStatus;
+import com.medicalhub.core.model.clinical.RehabPlan;
 import java.time.*;
 
 
@@ -15,16 +17,16 @@ import java.time.*;
 
 // ----------- << class.annotations@YlpRwq+ERMmO3glsZa/fkg== >>
 // ----------- >>
-public class PrescribedState extends RehabPlanState {
+public class PrescribedState implements RehabPlanState {
     /**
     * @param plan
     */
 
     // ----------- << method.annotations@sshEiVy4QS2oWpUmDdSvCQ== >>
     // ----------- >>
+	@Override
     public void startInProgress(RehabPlan plan) {
-    // ----------- << method.body@sshEiVy4QS2oWpUmDdSvCQ== >>
-    // ----------- >>
+        plan.setStatus(PlanStatus.IN_PROGRESS);
     }
     /**
     * @param plan
@@ -32,9 +34,10 @@ public class PrescribedState extends RehabPlanState {
 
     // ----------- << method.annotations@u1qDfQoMRQ+4j8y8Q8XgmA== >>
     // ----------- >>
+	@Override
     public void suspend(RehabPlan plan) {
-    // ----------- << method.body@u1qDfQoMRQ+4j8y8Q8XgmA== >>
-    // ----------- >>
+        plan.setPreviousActiveStatus(PlanStatus.PRESCRIBED);
+        plan.setStatus(PlanStatus.SUSPENDED);
     }
 // ----------- << class.extras@YlpRwq+ERMmO3glsZa/fkg== >>
 // ----------- >>

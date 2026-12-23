@@ -3,10 +3,14 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.state;
+package com.medicalhub.core.state;
 
 import java.util.*;
 import java.time.*;
+import com.medicalhub.core.exception.InvalidPlanStateException;
+import com.medicalhub.core.model.clinical.PlanStatus;
+import com.medicalhub.core.model.clinical.RehabPhase;
+import com.medicalhub.core.model.clinical.RehabPlan;
 
 
 
@@ -15,12 +19,12 @@ import java.time.*;
 
 // ----------- << class.annotations@AeRnUvAkQOWYtgNq/6B5gw== >>
 // ----------- >>
-public class InProgressState extends RehabPlanState {
+public class InProgressState implements RehabPlanState {
     // ----------- << method.annotations@G30/ao6NRVyDWMu9isN1GQ== >>
     // ----------- >>
+	@Override
     public boolean canBookSession() {
-    // ----------- << method.body@G30/ao6NRVyDWMu9isN1GQ== >>
-    // ----------- >>
+        return true;
     }
     /**
     * @param plan 
@@ -29,9 +33,20 @@ public class InProgressState extends RehabPlanState {
 
     // ----------- << method.annotations@yPMr/j8zRDO3pbnZg6OlGw== >>
     // ----------- >>
-    public void approveNextPhase(RehabPlan plan, boolean criteriaMet) {
-    // ----------- << method.body@yPMr/j8zRDO3pbnZg6OlGw== >>
-    // ----------- >>
+	@Override
+    public void approveNextPhase(RehabPlan plan, boolean phaseCriteriaMet) {
+        if (!phaseCriteriaMet) {
+            throw new InvalidPlanStateException("Obiettivi clinici della fase corrente non ancora raggiunti.");
+        }
+        if (plan.isLastPhase()) {
+            throw new InvalidPlanStateException("Ultima fase raggiunta: procedere al completamento del piano.");
+        }
+        RehabPhase current = plan.getCurrentPhase();
+        if (current != null) {
+            current.setPassed(true);
+        }
+        plan.setCurrentPhaseIndex(plan.getCurrentPhaseIndex() + 1);
+        plan.setStatus(PlanStatus.IN_PROGRESS);
     }
     /**
     * @param plan 
@@ -40,9 +55,16 @@ public class InProgressState extends RehabPlanState {
 
     // ----------- << method.annotations@exzt+Bc8Qt2VwL09rf4E2Q== >>
     // ----------- >>
-    public void extendPhase(RehabPlan plan, int extra) {
-    // ----------- << method.body@exzt+Bc8Qt2VwL09rf4E2Q== >>
-    // ----------- >>
+	@Override
+    public void extendPhase(RehabPlan plan, int extraSessions) {
+        if (extraSessions <= 0) {
+            throw new InvalidPlanStateException("Il prolungamento richiede almeno 1 seduta extra.");
+        }
+        RehabPhase current = plan.getCurrentPhase();
+        if (current == null) {
+            throw new InvalidPlanStateException("Nessuna fase corrente disponibile.");
+        }
+        current.setPlannedSessions(current.getPlannedSessions() + extraSessions);
     }
     /**
     * @param plan
@@ -50,9 +72,10 @@ public class InProgressState extends RehabPlanState {
 
     // ----------- << method.annotations@7jo2tVvGTh6Vb3gYELnQXA== >>
     // ----------- >>
+	@Override
     public void suspend(RehabPlan plan) {
-    // ----------- << method.body@7jo2tVvGTh6Vb3gYELnQXA== >>
-    // ----------- >>
+        plan.setPreviousActiveStatus(PlanStatus.IN_PROGRESS);
+        plan.setStatus(PlanStatus.SUSPENDED);
     }
     /**
     * @param plan 
@@ -61,9 +84,16 @@ public class InProgressState extends RehabPlanState {
 
     // ----------- << method.annotations@4jD+4LSqR+qNlPvbdpVBSA== >>
     // ----------- >>
-    public void complete(RehabPlan plan, boolean allCriteriaMet) {
-    // ----------- << method.body@4jD+4LSqR+qNlPvbdpVBSA== >>
-    // ----------- >>
+	@Override
+    public void complete(RehabPlan plan, boolean allExitCriteriaMet) {
+        if (!allExitCriteriaMet) {
+            throw new InvalidPlanStateException("Criteri oggettivi di uscita non ancora soddisfatti.");
+        }
+        RehabPhase current = plan.getCurrentPhase();
+        if (current != null) {
+            current.setPassed(true);
+        }
+        plan.setStatus(PlanStatus.COMPLETED);
     }
 // ----------- << class.extras@AeRnUvAkQOWYtgNq/6B5gw== >>
 // ----------- >>

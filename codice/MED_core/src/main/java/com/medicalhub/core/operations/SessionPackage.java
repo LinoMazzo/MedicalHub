@@ -3,13 +3,13 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.operations;
+package com.medicalhub.core.operations;
 
 import java.util.*;
 import java.time.*;
 
 
-import .com.medicalhub.core.clinical.Session;
+import com.medicalhub.core.clinical.Session;
 // ----------- << imports@VN7FkapRQUGGXIT77MRB7g== >>
 // ----------- >>
 
@@ -39,11 +39,18 @@ public class SessionPackage {
     // ----------- << attribute.annotations@i9Ud/bcYQYCLbiTIUDp5/w== >>
     // ----------- >>
     private LocalDate expiryDate;
+    
+    public SessionPackage() {}
 
-    // ----------- << attribute.annotations@vSH4helwSjCn0AI6/uSBsw== >>
-    // ----------- >>
-    private Set<Session>  = new HashSet<>();
-
+    public SessionPackage(String id, String patientId, String name, int totalSessions, LocalDate expiryDate) {
+        this.id = id;
+        this.patientId = patientId;
+        this.name = name;
+        this.totalSessions = Math.max(1, totalSessions);
+        this.remainingSessions = this.totalSessions;
+        this.expiryDate = expiryDate;
+    }
+    
     private String getId() {
         return id;
     }
@@ -68,9 +75,6 @@ public class SessionPackage {
         return expiryDate;
     }
 
-    public Set<Session> get() {
-        return ;
-    }
 
     private void setId(String id) {
         this.id = id;
@@ -103,6 +107,7 @@ public class SessionPackage {
     // ----------- << method.annotations@7/sk6OLNTb6HQT1Q0/1/bg== >>
     // ----------- >>
     public boolean isActiveOn(LocalDate date) {
+    	return remainingSessions > 0 && expiryDate != null && !expiryDate.isBefore(date);
     // ----------- << method.body@7/sk6OLNTb6HQT1Q0/1/bg== >>
     // ----------- >>
     }
@@ -113,6 +118,11 @@ public class SessionPackage {
     // ----------- << method.annotations@594Z8g9ER3iGUVCQUcFaqQ== >>
     // ----------- >>
     public boolean consumeOne(LocalDate date) {
+    	if (!isActiveOn(date)) {
+            return false;
+        }
+        remainingSessions--;
+        return true;
     // ----------- << method.body@594Z8g9ER3iGUVCQUcFaqQ== >>
     // ----------- >>
     }
@@ -123,7 +133,14 @@ public class SessionPackage {
 
     // ----------- << method.annotations@AjOu7r9JSR+m6n8+82aWMw== >>
     // ----------- >>
-    public void renew(int extra, LocalDate newExpiry) {
+    public void renew(int extraSessions, LocalDate newExpiryDate) {
+    	if (extraSessions > 0) {
+            this.totalSessions += extraSessions;
+            this.remainingSessions += extraSessions;
+        }
+        if (newExpiryDate != null && (this.expiryDate == null || newExpiryDate.isAfter(this.expiryDate))) {
+            this.expiryDate = newExpiryDate;
+        }
     // ----------- << method.body@AjOu7r9JSR+m6n8+82aWMw== >>
     // ----------- >>
     }

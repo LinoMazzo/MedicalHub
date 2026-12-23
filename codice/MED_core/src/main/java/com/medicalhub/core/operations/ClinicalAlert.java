@@ -3,13 +3,13 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.operations;
+package com.medicalhub.core.operations;
 
 import java.util.*;
 import java.time.*;
 
 
-import .com.medicalhub.core.clinical.RehabPlan;
+import com.medicalhub.core.clinical.RehabPlan;
 // ----------- << imports@nk3QNyxLQpWuP+Fc0FU/xQ== >>
 // ----------- >>
 
@@ -42,11 +42,38 @@ public class ClinicalAlert {
 
     // ----------- << attribute.annotations@Mf/DjiYZQoWk5SbAk1z3cA== >>
     // ----------- >>
-    private Outcome outcome;
+    public enum Outcome {
+        APERTO("Aperto"),
+        NESSUNA_AZIONE("Chiuso - Nessuna azione"),
+        SOSPENSIONE_PIANO("Chiuso - Piano sospeso");
+
+        private final String label;
+
+        Outcome(String label) {
+            this.label = label;
+        }
+
+        public String getLabel() {
+            return label;
+        }
+    }
+    
+    private Outcome outcome = Outcome.APERTO;
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    public ClinicalAlert() {}
+
+    public ClinicalAlert(String id, String planId, String patientId, String doctorId, String source, String message) {
+        this.id = id;
+        this.planId = planId;
+        this.patientId = patientId;
+        this.doctorId = doctorId;
+        this.source = source;
+        this.message = message;
+    }
 
     // ----------- << attribute.annotations@6OA9KN/RRJqH+11nHWtPhA== >>
     // ----------- >>
-    private RehabPlan ;
 
     private String getId() {
         return id;
@@ -74,10 +101,6 @@ public class ClinicalAlert {
 
     private Outcome getOutcome() {
         return outcome;
-    }
-
-    public RehabPlan get() {
-        return ;
     }
 
     private void setId(String id) {
@@ -108,15 +131,10 @@ public class ClinicalAlert {
         this.outcome = outcome;
     }
 
-    public void set(RehabPlan ) {
-        this. = ;
-    }
-
     // ----------- << method.annotations@Ysq8oYozQD65taCxJrY9mA== >>
     // ----------- >>
     public boolean isOpen() {
-    // ----------- << method.body@Ysq8oYozQD65taCxJrY9mA== >>
-    // ----------- >>
+        return outcome == Outcome.APERTO;
     }
 // ----------- << class.extras@nk3QNyxLQpWuP+Fc0FU/xQ== >>
 // ----------- >>

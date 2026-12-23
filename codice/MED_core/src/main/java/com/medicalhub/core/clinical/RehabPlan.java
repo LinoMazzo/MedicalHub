@@ -3,16 +3,16 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.clinical;
+package com.medicalhub.core.clinical;
 
 import java.util.*;
 import java.time.*;
 
 
-import .com.medicalhub.core.identity.Persona;
-import .com.medicalhub.core.operations.ClinicalAlert;
-import .com.medicalhub.core.operations.ClinicalRequest;
-import .com.medicalhub.core.state.RehabPlanState;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.operations.ClinicalAlert;
+import com.medicalhub.core.operations.ClinicalRequest;
+import com.medicalhub.core.state.RehabPlanState;
 // ----------- << imports@A23SFZx4Q76Ol0b1nCIXNQ== >>
 // ----------- >>
 
@@ -61,63 +61,51 @@ public class RehabPlan {
 
     // ----------- << attribute.annotations@2UKaXzoiTVW5Y1ibQfwHvQ== >>
     // ----------- >>
-    private int painAlertThreshold;
+    private int painAlertThreshold = 7;
 
     // ----------- << attribute.annotations@SOyUFEm/REusEfsEaG/bgA== >>
     // ----------- >>
-    private double romDropThreshold;
+    private double romDropThreshold = 10.0;
 
     // ----------- << attribute.annotations@FT+95OkaRLWweqSAaSq86g== >>
     // ----------- >>
-    private PlanStatus status;
+    private PlanStatus status = PlanStatus.DRAFT;
 
     // ----------- << attribute.annotations@oP0j+8tgSZy2n/R6FX9Pxw== >>
     // ----------- >>
-    private int currentPhaseIndex;
+    
+    private PlanStatus previousActiveStatus;
+    
+    
+    private int currentPhaseIndex = 0;
 
     // ----------- << attribute.annotations@LfPF5++oT4mw36kCExd4uw== >>
     // ----------- >>
-    private List<RehabPhase> phases;
+    private List<RehabPhase> phases = new ArrayList<>();
 
     // ----------- << attribute.annotations@ID+7osJgQEmKvDNPVTMevg== >>
     // ----------- >>
-    private List<ExitCriterion> exitCriteria;
+    private List<ExitCriterion> exitCriteria = new ArrayList<>();
 
     // ----------- << attribute.annotations@k7Uk1HteTfaBXoqAvSZ7hA== >>
     // ----------- >>
-    private Persona ;
+    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime stateUpdatedAt = LocalDateTime.now();
 
-    // ----------- << attribute.annotations@gDMBwfDwSAyt3AzJaqOUpw== >>
-    // ----------- >>
-    private Set<RehabPhase>  = new HashSet<>();
+    public RehabPhase getCurrentPhase() {
+        if (phases.isEmpty() || currentPhaseIndex < 0 || currentPhaseIndex >= phases.size()) {
+            return null;
+        }
+        return phases.get(currentPhaseIndex);
+    }
 
-    // ----------- << attribute.annotations@LwrQPqE1R0KylDSA2fbZ7A== >>
-    // ----------- >>
-    private Set<ExitCriterion>  = new HashSet<>();
+    public boolean isLastPhase() {
+        return !phases.isEmpty() && currentPhaseIndex >= phases.size() - 1;
+    }
 
-    // ----------- << attribute.annotations@bj8JWbK6TDubCZnk3vSu0Q== >>
-    // ----------- >>
-    private Set<Session>  = new HashSet<>();
-
-    // ----------- << attribute.annotations@fgzz5dypTAiefTaYIkLeMA== >>
-    // ----------- >>
-    private Set<HomeExercise>  = new HashSet<>();
-
-    // ----------- << attribute.annotations@KyCu4CvdTwq5iKF3iVtgzA== >>
-    // ----------- >>
-    private Set<Questionnaire>  = new HashSet<>();
-
-    // ----------- << attribute.annotations@FPTaPOjBTKeHtXWC2zugBw== >>
-    // ----------- >>
-    private RehabPlanState ;
-
-    // ----------- << attribute.annotations@LF1Oe+WeTM2U0d8z2Mu8cg== >>
-    // ----------- >>
-    private Set<ClinicalRequest>  = new HashSet<>();
-
-    // ----------- << attribute.annotations@2Ynrv9TGSXCno4QHPUcVHw== >>
-    // ----------- >>
-    private Set<ClinicalAlert>  = new HashSet<>();
+    public int getTotalPlannedSessions() {
+        return phases.stream().mapToInt(RehabPhase::getPlannedSessions).sum();
+    }
 
     private String getId() {
         return id;
@@ -183,42 +171,6 @@ public class RehabPlan {
         return exitCriteria;
     }
 
-    public Persona get() {
-        return ;
-    }
-
-    public Set<RehabPhase> get() {
-        return ;
-    }
-
-    public Set<ExitCriterion> get() {
-        return ;
-    }
-
-    public Set<Session> get() {
-        return ;
-    }
-
-    public Set<HomeExercise> get() {
-        return ;
-    }
-
-    public Set<Questionnaire> get() {
-        return ;
-    }
-
-    public RehabPlanState get() {
-        return ;
-    }
-
-    public Set<ClinicalRequest> get() {
-        return ;
-    }
-
-    public Set<ClinicalAlert> get() {
-        return ;
-    }
-
     private void setId(String id) {
         this.id = id;
     }
@@ -282,33 +234,12 @@ public class RehabPlan {
     private void setExitCriteria(List<ExitCriterion> exitCriteria) {
         this.exitCriteria = exitCriteria;
     }
+    
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getStateUpdatedAt() { return stateUpdatedAt; }
+    public void setStateUpdatedAt(LocalDateTime stateUpdatedAt) { this.stateUpdatedAt = stateUpdatedAt; }
+    
+    
 
-    public void set(Persona ) {
-        this. = ;
-    }
-
-    public void set(RehabPlanState ) {
-        this. = ;
-    }
-
-    // ----------- << method.annotations@GNQuwhbUQKeBAe30G3+JKg== >>
-    // ----------- >>
-    public RehabPhase getCurrentPhase() {
-    // ----------- << method.body@GNQuwhbUQKeBAe30G3+JKg== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@zdJ3gOrdTwSkzfS/vVsvBQ== >>
-    // ----------- >>
-    public boolean isLastPhase() {
-    // ----------- << method.body@zdJ3gOrdTwSkzfS/vVsvBQ== >>
-    // ----------- >>
-    }
-    // ----------- << method.annotations@BWJwrItcSXii18MjgnDLVg== >>
-    // ----------- >>
-    public int getTotalPlannedSessions() {
-    // ----------- << method.body@BWJwrItcSXii18MjgnDLVg== >>
-    // ----------- >>
-    }
-// ----------- << class.extras@A23SFZx4Q76Ol0b1nCIXNQ== >>
-// ----------- >>
 }

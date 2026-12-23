@@ -16,6 +16,24 @@ import java.time.*;
 // ----------- << class.annotations@xOD///XmTbunHluLdYaSgg== >>
 // ----------- >>
 public class ExitCriterion {
+	public enum Operator {
+        GE(">="),
+        LE("<="),
+        GT(">"),
+        LT("<"),
+        EQ("=");
+
+        private final String symbol;
+
+        Operator(String symbol) {
+            this.symbol = symbol;
+        }
+
+        public String getSymbol() {
+            return symbol;
+        }
+    }
+	
     // ----------- << attribute.annotations@ERCYq8RjTBSTUS6LPYEyFQ== >>
     // ----------- >>
     private String id;
@@ -34,7 +52,14 @@ public class ExitCriterion {
 
     // ----------- << attribute.annotations@SmfXll1QQqu3iZ+B2iZ76A== >>
     // ----------- >>
-    private RehabPlan ;
+    public ExitCriterion() {}
+
+    public ExitCriterion(String id, String parameter, Operator operator, double threshold) {
+        this.id = id;
+        this.parameter = parameter;
+        this.operator = operator;
+        this.threshold = threshold;
+    }
 
     private String getId() {
         return id;
@@ -50,10 +75,6 @@ public class ExitCriterion {
 
     private double getThreshold() {
         return threshold;
-    }
-
-    public RehabPlan get() {
-        return ;
     }
 
     private void setId(String id) {
@@ -72,10 +93,6 @@ public class ExitCriterion {
         this.threshold = threshold;
     }
 
-    public void set(RehabPlan ) {
-        this. = ;
-    }
-
     /**
     * @param actualValue
     */
@@ -83,12 +100,24 @@ public class ExitCriterion {
     // ----------- << method.annotations@r36SEhEJSnySJzLDS302YQ== >>
     // ----------- >>
     public boolean isSatisfied(Double actualValue) {
+    	if (actualValue == null || operator == null) {
+            return false;
+        }
+        return switch (operator) {
+            case GE -> actualValue >= threshold;
+            case LE -> actualValue <= threshold;
+            case GT -> actualValue > threshold;
+            case LT -> actualValue < threshold;
+            case EQ -> Math.abs(actualValue - threshold) < 0.0001;
+        };
     // ----------- << method.body@r36SEhEJSnySJzLDS302YQ== >>
     // ----------- >>
     }
     // ----------- << method.annotations@RfQtaE1TRGyJ8T6dmZ7n2Q== >>
     // ----------- >>
+    
     public String describe() {
+    	 return parameter + " " + operator.getSymbol() + " " + threshold;
     // ----------- << method.body@RfQtaE1TRGyJ8T6dmZ7n2Q== >>
     // ----------- >>
     }

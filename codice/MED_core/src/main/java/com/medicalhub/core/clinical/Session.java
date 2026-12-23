@@ -3,21 +3,39 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.clinical;
+package com.medicalhub.core.clinical;
 
 import java.util.*;
 import java.time.*;
 
 
-import .com.medicalhub.core.identity.Persona;
-import .com.medicalhub.core.operations.Resource;
-import .com.medicalhub.core.operations.SessionPackage;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.operations.Resource;
+import com.medicalhub.core.operations.SessionPackage;
 // ----------- << imports@KHgv7BZpQHmbPlDFvSkosg== >>
 // ----------- >>
 
 // ----------- << class.annotations@KHgv7BZpQHmbPlDFvSkosg== >>
 // ----------- >>
 public class Session {
+	
+	public enum Status {
+        BOOKED("Prenotata"),
+        COMPLETED("Eseguita"),
+        NO_SHOW("Non presentato"),
+        CANCELLED("Annullata");
+
+        private final String label;
+
+        Status(String label) {
+            this.label = label;
+        }
+
+        public String getLabel() {
+            return label;
+        }
+    }
+
     // ----------- << attribute.annotations@aVhErfl4QgSQolzo6EKCVQ== >>
     // ----------- >>
     private String id;
@@ -52,11 +70,11 @@ public class Session {
 
     // ----------- << attribute.annotations@TVK4TL7XS2u7mL5kwUdb8w== >>
     // ----------- >>
-    private int durationMinutes;
+    private int durationMinutes = 45;
 
     // ----------- << attribute.annotations@028wMxeITUm968PLeTRuQA== >>
     // ----------- >>
-    private Status status;
+    private Status status = Status.BOOKED;
 
     // ----------- << attribute.annotations@bKIVlnp8SdGVBW4LNtwT0w== >>
     // ----------- >>
@@ -85,22 +103,6 @@ public class Session {
     // ----------- << attribute.annotations@NeQAPZ7iTj+YrkrZxlQdwQ== >>
     // ----------- >>
     private String packageIdUsed;
-
-    // ----------- << attribute.annotations@ZWUBcSDhSwWg8UVLyy4++g== >>
-    // ----------- >>
-    private Persona ;
-
-    // ----------- << attribute.annotations@pET4cV67Td23IPv+0rWr+g== >>
-    // ----------- >>
-    private RehabPlan ;
-
-    // ----------- << attribute.annotations@AWD9a74OTmKbk9jIP4o4gg== >>
-    // ----------- >>
-    private Resource ;
-
-    // ----------- << attribute.annotations@85UtNHbwRomhNHNqH4UnHQ== >>
-    // ----------- >>
-    private SessionPackage ;
 
     private String getId() {
         return id;
@@ -170,22 +172,6 @@ public class Session {
         return packageIdUsed;
     }
 
-    public Persona get() {
-        return ;
-    }
-
-    public RehabPlan get() {
-        return ;
-    }
-
-    public Resource get() {
-        return ;
-    }
-
-    public SessionPackage get() {
-        return ;
-    }
-
     private void setId(String id) {
         this.id = id;
     }
@@ -222,10 +208,6 @@ public class Session {
         this.durationMinutes = durationMinutes;
     }
 
-    private void setStatus(Status status) {
-        this.status = status;
-    }
-
     private void setRomFlexion(Double romFlexion) {
         this.romFlexion = romFlexion;
     }
@@ -254,39 +236,6 @@ public class Session {
         this.packageIdUsed = packageIdUsed;
     }
 
-    public void set(Persona ) {
-        this. = ;
-    }
-
-    public void set(RehabPlan ) {
-        this. = ;
-    }
-
-    public void set(Resource ) {
-        this. = ;
-    }
-
-    public void set(SessionPackage ) {
-        this. = ;
-    }
-
-    // ----------- << method.annotations@hobhWUC/QASEzTbVHfnBHA== >>
-    // ----------- >>
-    public LocalDateTime getEndTime() {
-    // ----------- << method.body@hobhWUC/QASEzTbVHfnBHA== >>
-    // ----------- >>
-    }
-    /**
-    * @param other 
-    * @param dur
-    */
-
-    // ----------- << method.annotations@CgHRoYC9RnGVaCiL+D+EXg== >>
-    // ----------- >>
-    public boolean overlaps(LocalDateTime other, int dur) {
-    // ----------- << method.body@CgHRoYC9RnGVaCiL+D+EXg== >>
-    // ----------- >>
-    }
 // ----------- << class.extras@KHgv7BZpQHmbPlDFvSkosg== >>
 // ----------- >>
 }

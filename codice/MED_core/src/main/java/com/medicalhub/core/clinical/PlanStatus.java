@@ -3,7 +3,7 @@
 *
 * Drop me a line or two at aleksandar.radulovic@gmail.com: I'd love to hear from you!
 */
-package .com.medicalhub.core.clinical;
+package com.medicalhub.core.clinical;
 
 import java.util.*;
 import java.time.*;
@@ -16,13 +16,24 @@ import java.time.*;
 // ----------- << class.annotations@W+DIWACFRnCSCqJDv33DGA== >>
 // ----------- >>
 public enum PlanStatus {
-    DRAFT,
-    PRESCRIBED,
-    IN_PROGRESS,
-    SUSPENDED,
-    COMPLETED,
-    CLEARED;
+    DRAFT("Draft"),
+    PRESCRIBED("Prescribed"),
+    IN_PROGRESS("InProgress"),
+    SUSPENDED("Suspended"),
+    COMPLETED("Completed"),
+    CLEARED("Cleared");
 
-// ----------- << enum.extras@W+DIWACFRnCSCqJDv33DGA== >>
-// ----------- >>
+    private final String label;
+
+    PlanStatus(String label) {
+        this.label = label;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
+    public boolean isOpen() {
+        return this != CLEARED;
+    }
 }

@@ -104,11 +104,11 @@ public class Session {
     // ----------- >>
     private String packageIdUsed;
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPlanId() {
+    public String getPlanId() {
         return planId;
     }
 
@@ -116,11 +116,11 @@ public class Session {
         return phaseIndex;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    private String getPhysioId() {
+    public String getPhysioId() {
         return physioId;
     }
 

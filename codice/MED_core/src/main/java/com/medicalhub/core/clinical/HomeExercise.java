@@ -69,11 +69,11 @@ public class HomeExercise {
         this.difficulty = difficulty;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 

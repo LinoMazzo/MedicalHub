@@ -44,7 +44,7 @@ public class Resource {
         this.available = available;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 

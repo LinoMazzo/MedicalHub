@@ -73,7 +73,7 @@ public class ClinicalAlert {
         this.message = message;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
@@ -85,7 +85,7 @@ public class ClinicalAlert {
         return patientId;
     }
 
-    private String getDoctorId() {
+    public String getDoctorId() {
         return doctorId;
     }
 

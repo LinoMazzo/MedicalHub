@@ -38,7 +38,7 @@ public class PatientRole extends UserRole {
         this.sport = sport != null ? sport.trim() : "";
     }
 
-    private String getFiscalCode() {
+    public String getFiscalCode() {
         return fiscalCode;
     }
 

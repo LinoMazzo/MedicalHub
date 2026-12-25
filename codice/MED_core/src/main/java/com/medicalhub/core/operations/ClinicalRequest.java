@@ -95,7 +95,7 @@ public class ClinicalRequest {
         this.motivation = motivation;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 

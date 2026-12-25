@@ -66,7 +66,7 @@ public class Questionnaire {
         return planId;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 

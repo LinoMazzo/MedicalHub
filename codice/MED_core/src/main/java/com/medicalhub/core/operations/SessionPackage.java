@@ -49,11 +49,11 @@ public class SessionPackage {
         this.expiryDate = expiryDate;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 

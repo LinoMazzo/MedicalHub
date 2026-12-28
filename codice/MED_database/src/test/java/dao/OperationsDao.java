@@ -1,4 +1,4 @@
-package com.medicalhub.database.dao;
+package dao;
 
 import com.medicalhub.core.model.clinical.HomeExercise;
 import com.medicalhub.core.model.clinical.Questionnaire;

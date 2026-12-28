@@ -1,4 +1,4 @@
-package dao;
+package com.medicalhub.database.dao;
 
 import com.medicalhub.core.model.identity.AdminRole;
 import com.medicalhub.core.model.identity.DoctorRole;

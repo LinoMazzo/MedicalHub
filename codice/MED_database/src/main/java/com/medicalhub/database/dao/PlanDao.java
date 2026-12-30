@@ -1,11 +1,11 @@
 package com.medicalhub.database.dao;
 
-import com.medicalhub.core.model.clinical.Certificate;
-import com.medicalhub.core.model.clinical.ExitCriterion;
-import com.medicalhub.core.model.clinical.PlanStatus;
-import com.medicalhub.core.model.clinical.RehabPhase;
-import com.medicalhub.core.model.clinical.RehabPlan;
-import com.medicalhub.core.model.operations.ClinicalRequest;
+import com.medicalhub.core.clinical.Certificate;
+import com.medicalhub.core.clinical.ExitCriterion;
+import com.medicalhub.core.clinical.PlanStatus;
+import com.medicalhub.core.clinical.RehabPhase;
+import com.medicalhub.core.clinical.RehabPlan;
+import com.medicalhub.core.operations.ClinicalRequest;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

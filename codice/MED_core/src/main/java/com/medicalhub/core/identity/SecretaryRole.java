@@ -27,7 +27,7 @@ public class SecretaryRole extends UserRole {
                 : "Accettazione";
     }
 
-    private String getDeskDepartment() {
+    public String getDeskDepartment() {
         return deskDepartment;
     }
 

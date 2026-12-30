@@ -1,8 +1,8 @@
 package com.medicalhub.database.dao;
 
-import com.medicalhub.core.model.clinical.HomeExercise;
-import com.medicalhub.core.model.clinical.Questionnaire;
-import com.medicalhub.core.model.operations.SessionPackage;
+import com.medicalhub.core.clinical.HomeExercise;
+import com.medicalhub.core.clinical.Questionnaire;
+import com.medicalhub.core.operations.SessionPackage;
 import com.medicalhub.core.repository.MedicalHubRepository;
 import java.sql.Connection;
 import java.sql.PreparedStatement;

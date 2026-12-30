@@ -1,16 +1,16 @@
 package com.medicalhub.database.dao;
 
-import com.medicalhub.core.model.clinical.Certificate;
-import com.medicalhub.core.model.clinical.HomeExercise;
-import com.medicalhub.core.model.clinical.Questionnaire;
-import com.medicalhub.core.model.clinical.RehabPlan;
-import com.medicalhub.core.model.clinical.Session;
-import com.medicalhub.core.model.identity.Persona;
-import com.medicalhub.core.model.identity.Role;
-import com.medicalhub.core.model.operations.ClinicalAlert;
-import com.medicalhub.core.model.operations.ClinicalRequest;
-import com.medicalhub.core.model.operations.Resource;
-import com.medicalhub.core.model.operations.SessionPackage;
+import com.medicalhub.core.clinical.Certificate;
+import com.medicalhub.core.clinical.HomeExercise;
+import com.medicalhub.core.clinical.Questionnaire;
+import com.medicalhub.core.clinical.RehabPlan;
+import com.medicalhub.core.clinical.Session;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.identity.Role;
+import com.medicalhub.core.operations.ClinicalAlert;
+import com.medicalhub.core.operations.ClinicalRequest;
+import com.medicalhub.core.operations.Resource;
+import com.medicalhub.core.operations.SessionPackage;
 import com.medicalhub.core.repository.MedicalHubRepository;
 import com.medicalhub.database.connection.DatabaseConnection;
 import com.medicalhub.database.connection.SchemaInitializer;

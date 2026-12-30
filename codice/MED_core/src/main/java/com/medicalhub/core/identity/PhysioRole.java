@@ -30,11 +30,11 @@ public class PhysioRole extends UserRole {
         this.licenseNumber = licenseNumber != null ? licenseNumber.trim() : "";
     }
 
-    private String getSpecialization() {
+    public String getSpecialization() {
         return specialization;
     }
 
-    private String getLicenseNumber() {
+    public String getLicenseNumber() {
         return licenseNumber;
     }
 

@@ -44,44 +44,44 @@ public class Resource {
         this.available = available;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getName() {
+    public String getName() {
         return name;
     }
 
-    private String getType() {
+    public String getType() {
         return type;
     }
 
-    private int getCapacity() {
+    public int getCapacity() {
         return capacity;
     }
 
-    private boolean isAvailable() {
+    public boolean isAvailable() {
         return available;
     }
 
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setName(String name) {
+    public void setName(String name) {
         this.name = name;
     }
 
-    private void setType(String type) {
+    public void setType(String type) {
         this.type = type;
     }
 
-    private void setCapacity(int capacity) {
+    public void setCapacity(int capacity) {
         this.capacity = Math.max(1, capacity);
     }
 
-    private void setAvailable(boolean available) {
+    public void setAvailable(boolean available) {
         this.available = available;
     }
 

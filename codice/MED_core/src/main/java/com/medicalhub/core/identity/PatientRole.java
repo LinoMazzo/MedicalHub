@@ -38,35 +38,35 @@ public class PatientRole extends UserRole {
         this.sport = sport != null ? sport.trim() : "";
     }
 
-    private String getFiscalCode() {
+    public String getFiscalCode() {
         return fiscalCode;
     }
 
-    private String getSport() {
+    public String getSport() {
         return sport;
     }
 
-    private String getAssignedDoctorId() {
+    public String getAssignedDoctorId() {
         return assignedDoctorId;
     }
 
-    private String getAssignedPhysioId() {
+    public String getAssignedPhysioId() {
         return assignedPhysioId;
     }
 
-    private void setFiscalCode(String fiscalCode) {
+    public void setFiscalCode(String fiscalCode) {
         this.fiscalCode = fiscalCode != null ? fiscalCode.trim().toUpperCase() : "";
     }
 
-    private void setSport(String sport) {
+    public void setSport(String sport) {
         this.sport = sport != null ? sport.trim() : "";
     }
 
-    private void setAssignedDoctorId(String assignedDoctorId) {
+    public void setAssignedDoctorId(String assignedDoctorId) {
         this.assignedDoctorId = assignedDoctorId;
     }
 
-    private void setAssignedPhysioId(String assignedPhysioId) {
+    public void setAssignedPhysioId(String assignedPhysioId) {
         this.assignedPhysioId = assignedPhysioId;
     }
 

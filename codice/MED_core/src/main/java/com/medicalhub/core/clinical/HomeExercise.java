@@ -69,64 +69,64 @@ public class HomeExercise {
         this.difficulty = difficulty;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    private String getPhysioId() {
+    public String getPhysioId() {
         return physioId;
     }
 
-    private String getPlanId() {
+    public String getPlanId() {
         return planId;
     }
 
-    private String getTitle() {
+    public String getTitle() {
         return title;
     }
 
-    private String getDescription() {
+    public String getDescription() {
         return description;
     }
 
-    private String getImageUrl() {
+    public String getImageUrl() {
         return imageUrl;
     }
 
-    private int getDifficulty() {
+    public int getDifficulty() {
         return difficulty;
     }
 
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setPatientId(String patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 
-    private void setPhysioId(String physioId) {
+    public void setPhysioId(String physioId) {
         this.physioId = physioId;
     }
 
-    private void setPlanId(String planId) {
+    public void setPlanId(String planId) {
         this.planId = planId;
     }
 
-    private void setTitle(String title) {
+    public void setTitle(String title) {
         this.title = title;
     }
 
-    private void setDescription(String description) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
-    private void setImageUrl(String imageUrl) {
+    public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
     }
 

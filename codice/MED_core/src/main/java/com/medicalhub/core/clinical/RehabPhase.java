@@ -75,11 +75,11 @@ public class RehabPhase {
         return completedSessions < plannedSessions;
     }
     
-	private String getId() {
+	public String getId() {
 		return id;
 	}
 
-	private int getOrderIndex() {
+	public int getOrderIndex() {
 		return orderIndex;
 	}
 
@@ -91,35 +91,35 @@ public class RehabPhase {
 		return plannedSessions;
 	}
 
-	private int getCompletedSessions() {
+	public int getCompletedSessions() {
 		return completedSessions;
 	}
 
-	private List<String> getTherapies() {
+	public List<String> getTherapies() {
 		return therapies;
 	}
 
-	private double getTargetRom() {
+	public double getTargetRom() {
 		return targetRom;
 	}
 
-	private int getTargetPain() {
+	public int getTargetPain() {
 		return targetPain;
 	}
 
-	private boolean isPassed() {
+	public boolean isPassed() {
 		return passed;
 	}
 
-	private void setId(String id) {
+	public void setId(String id) {
 		this.id = id;
 	}
 
-	private void setOrderIndex(int orderIndex) {
+	public void setOrderIndex(int orderIndex) {
 		this.orderIndex = orderIndex;
 	}
 
-	private void setName(String name) {
+	public void setName(String name) {
 		this.name = name;
 	}
 
@@ -127,19 +127,19 @@ public class RehabPhase {
 		this.plannedSessions = plannedSessions;
 	}
 
-	private void setCompletedSessions(int completedSessions) {
+	public void setCompletedSessions(int completedSessions) {
 		this.completedSessions = completedSessions;
 	}
 
-	private void setTherapies(List<String> therapies) {
+	public void setTherapies(List<String> therapies) {
 		 this.therapies = therapies != null ? therapies : new ArrayList<>();
 	}
 
-	private void setTargetRom(double targetRom) {
+	public void setTargetRom(double targetRom) {
 		this.targetRom = targetRom;
 	}
 
-	private void setTargetPain(int targetPain) {
+	public void setTargetPain(int targetPain) {
 		this.targetPain = targetPain;
 	}
 

@@ -104,137 +104,139 @@ public class Session {
     // ----------- >>
     private String packageIdUsed;
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPlanId() {
+    public String getPlanId() {
         return planId;
     }
 
-    private int getPhaseIndex() {
+    public int getPhaseIndex() {
         return phaseIndex;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    private String getPhysioId() {
+    public String getPhysioId() {
         return physioId;
     }
 
-    private String getResourceId() {
+    public String getResourceId() {
         return resourceId;
     }
 
-    private String getTherapyName() {
+    public String getTherapyName() {
         return therapyName;
     }
 
-    private LocalDateTime getStartTime() {
+    public LocalDateTime getStartTime() {
         return startTime;
     }
 
-    private int getDurationMinutes() {
+    public int getDurationMinutes() {
         return durationMinutes;
     }
 
-    private Status getStatus() {
+    public Status getStatus() {
         return status;
     }
 
-    private Double getRomFlexion() {
+    public Double getRomFlexion() {
         return romFlexion;
     }
 
-    private Double getRomExtension() {
+    public Double getRomExtension() {
         return romExtension;
     }
 
-    private Integer getPainNrs() {
+    public Integer getPainNrs() {
         return painNrs;
     }
 
-    private Double getLsiPercent() {
+    public Double getLsiPercent() {
         return lsiPercent;
     }
 
-    private boolean isComplicationReported() {
+    public boolean isComplicationReported() {
         return complicationReported;
     }
 
-    private String getNotes() {
+    public String getNotes() {
         return notes;
     }
 
-    private String getPackageIdUsed() {
+    public String getPackageIdUsed() {
         return packageIdUsed;
     }
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setPlanId(String planId) {
+    public void setPlanId(String planId) {
         this.planId = planId;
     }
 
-    private void setPhaseIndex(int phaseIndex) {
+    public void setPhaseIndex(int phaseIndex) {
         this.phaseIndex = phaseIndex;
     }
 
-    private void setPatientId(String patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 
-    private void setPhysioId(String physioId) {
+    public void setPhysioId(String physioId) {
         this.physioId = physioId;
     }
 
-    private void setResourceId(String resourceId) {
+    public void setResourceId(String resourceId) {
         this.resourceId = resourceId;
     }
 
-    private void setTherapyName(String therapyName) {
+    public void setTherapyName(String therapyName) {
         this.therapyName = therapyName;
     }
 
-    private void setStartTime(LocalDateTime startTime) {
+    public void setStartTime(LocalDateTime startTime) {
         this.startTime = startTime;
     }
 
-    private void setDurationMinutes(int durationMinutes) {
+    public void setDurationMinutes(int durationMinutes) {
         this.durationMinutes = durationMinutes;
     }
 
-    private void setRomFlexion(Double romFlexion) {
+    public void setRomFlexion(Double romFlexion) {
         this.romFlexion = romFlexion;
     }
 
-    private void setRomExtension(Double romExtension) {
+    public void setRomExtension(Double romExtension) {
         this.romExtension = romExtension;
     }
 
-    private void setPainNrs(Integer painNrs) {
+    public void setPainNrs(Integer painNrs) {
         this.painNrs = painNrs;
     }
 
-    private void setLsiPercent(Double lsiPercent) {
+    public void setLsiPercent(Double lsiPercent) {
         this.lsiPercent = lsiPercent;
     }
 
-    private void setComplicationReported(boolean complicationReported) {
+    public void setComplicationReported(boolean complicationReported) {
         this.complicationReported = complicationReported;
     }
 
-    private void setNotes(String notes) {
+    public void setNotes(String notes) {
         this.notes = notes;
     }
 
-    private void setPackageIdUsed(String packageIdUsed) {
+    public void setPackageIdUsed(String packageIdUsed) {
         this.packageIdUsed = packageIdUsed;
     }
+
+    public void setStatus(Status status) { this.status = status; }
 
 // ----------- << class.extras@KHgv7BZpQHmbPlDFvSkosg== >>
 // ----------- >>

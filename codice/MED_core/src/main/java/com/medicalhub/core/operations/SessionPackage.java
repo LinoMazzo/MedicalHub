@@ -49,51 +49,51 @@ public class SessionPackage {
         this.expiryDate = expiryDate;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    private String getName() {
+    public String getName() {
         return name;
     }
 
-    private int getTotalSessions() {
+    public int getTotalSessions() {
         return totalSessions;
     }
 
-    private int getRemainingSessions() {
+    public int getRemainingSessions() {
         return remainingSessions;
     }
 
-    private LocalDate getExpiryDate() {
+    public LocalDate getExpiryDate() {
         return expiryDate;
     }
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setPatientId(String patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 
-    private void setName(String name) {
+    public void setName(String name) {
         this.name = name;
     }
 
-    private void setTotalSessions(int totalSessions) {
+    public void setTotalSessions(int totalSessions) {
         this.totalSessions = totalSessions;
     }
 
-    private void setRemainingSessions(int remainingSessions) {
+    public void setRemainingSessions(int remainingSessions) {
         this.remainingSessions = remainingSessions;
     }
 
-    private void setExpiryDate(LocalDate expiryDate) {
+    public void setExpiryDate(LocalDate expiryDate) {
         this.expiryDate = expiryDate;
     }
 

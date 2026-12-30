@@ -25,7 +25,7 @@ public class AdminRole extends UserRole {
         this.adminCodeUsed = adminCodeUsed != null ? adminCodeUsed.trim() : "";
     }
 
-    private String getAdminCodeUsed() {
+    public String getAdminCodeUsed() {
         return adminCodeUsed;
     }
 

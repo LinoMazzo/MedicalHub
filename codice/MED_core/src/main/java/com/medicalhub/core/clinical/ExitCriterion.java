@@ -61,35 +61,35 @@ public class ExitCriterion {
         this.threshold = threshold;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getParameter() {
+    public String getParameter() {
         return parameter;
     }
 
-    private Operator getOperator() {
+    public Operator getOperator() {
         return operator;
     }
 
-    private double getThreshold() {
+    public double getThreshold() {
         return threshold;
     }
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setParameter(String parameter) {
+    public void setParameter(String parameter) {
         this.parameter = parameter;
     }
 
-    private void setOperator(Operator operator) {
+    public void setOperator(Operator operator) {
         this.operator = operator;
     }
 
-    private void setThreshold(double threshold) {
+    public void setThreshold(double threshold) {
         this.threshold = threshold;
     }
 

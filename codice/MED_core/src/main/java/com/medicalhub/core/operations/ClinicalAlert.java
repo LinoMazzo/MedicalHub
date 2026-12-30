@@ -73,59 +73,59 @@ public class ClinicalAlert {
         this.message = message;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPlanId() {
+    public String getPlanId() {
         return planId;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    private String getDoctorId() {
+    public String getDoctorId() {
         return doctorId;
     }
 
-    private String getSource() {
+    public String getSource() {
         return source;
     }
 
-    private String getMessage() {
+    public String getMessage() {
         return message;
     }
 
-    private Outcome getOutcome() {
+    public Outcome getOutcome() {
         return outcome;
     }
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setPlanId(String planId) {
+    public void setPlanId(String planId) {
         this.planId = planId;
     }
 
-    private void setPatientId(String patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 
-    private void setDoctorId(String doctorId) {
+    public void setDoctorId(String doctorId) {
         this.doctorId = doctorId;
     }
 
-    private void setSource(String source) {
+    public void setSource(String source) {
         this.source = source;
     }
 
-    private void setMessage(String message) {
+    public void setMessage(String message) {
         this.message = message;
     }
 
-    private void setOutcome(Outcome outcome) {
+    public void setOutcome(Outcome outcome) {
         this.outcome = outcome;
     }
 

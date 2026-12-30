@@ -1,8 +1,8 @@
 package com.medicalhub.database.dao;
 
-import com.medicalhub.core.model.clinical.Session;
-import com.medicalhub.core.model.operations.ClinicalAlert;
-import com.medicalhub.core.model.operations.Resource;
+import com.medicalhub.core.clinical.Session;
+import com.medicalhub.core.operations.ClinicalAlert;
+import com.medicalhub.core.operations.Resource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

@@ -1,13 +1,13 @@
 package com.medicalhub.database.dao;
 
-import com.medicalhub.core.model.identity.AdminRole;
-import com.medicalhub.core.model.identity.DoctorRole;
-import com.medicalhub.core.model.identity.PatientRole;
-import com.medicalhub.core.model.identity.Persona;
-import com.medicalhub.core.model.identity.PhysioRole;
-import com.medicalhub.core.model.identity.Role;
-import com.medicalhub.core.model.identity.SecretaryRole;
-import com.medicalhub.core.model.identity.UserRole;
+import com.medicalhub.core.identity.AdminRole;
+import com.medicalhub.core.identity.DoctorRole;
+import com.medicalhub.core.identity.PatientRole;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.identity.PhysioRole;
+import com.medicalhub.core.identity.Role;
+import com.medicalhub.core.identity.SecretaryRole;
+import com.medicalhub.core.identity.UserRole;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

@@ -23,7 +23,7 @@ public abstract class UserRole {
     public abstract String getSummary(Persona player);
 
 
-    Role getRoleType() {
+    public Role getRoleType() {
         return roleType;
     }
 

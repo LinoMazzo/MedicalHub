@@ -58,51 +58,51 @@ public class Questionnaire {
     }
 
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private String getPlanId() {
+    public String getPlanId() {
         return planId;
     }
 
-    private String getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    private int getPainNrs() {
+    public int getPainNrs() {
         return painNrs;
     }
 
-    private int getMobilityScore() {
+    public int getMobilityScore() {
         return mobilityScore;
     }
 
-    private String getNotes() {
+    public String getNotes() {
         return notes;
     }
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setPlanId(String planId) {
+    public void setPlanId(String planId) {
         this.planId = planId;
     }
 
-    private void setPatientId(String patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 
-    private void setPainNrs(int painNrs) {
+    public void setPainNrs(int painNrs) {
         this.painNrs = painNrs;
     }
 
-    private void setMobilityScore(int mobilityScore) {
+    public void setMobilityScore(int mobilityScore) {
         this.mobilityScore = mobilityScore;
     }
 
-    private void setNotes(String notes) {
+    public void setNotes(String notes) {
         this.notes = notes;
     }
 

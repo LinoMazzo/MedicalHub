@@ -95,35 +95,35 @@ public class ClinicalRequest {
         this.motivation = motivation;
     }
 
-    private String getId() {
+    public String getId() {
         return id;
     }
 
-    private Type getType() {
+    public Type getType() {
         return type;
     }
 
-    private String getPlanId() {
+    public String getPlanId() {
         return planId;
     }
 
-    private String getSessionId() {
+    public String getSessionId() {
         return sessionId;
     }
 
-    private String getRequesterId() {
+    public String getRequesterId() {
         return requesterId;
     }
 
-    private String getTargetAssigneeId() {
+    public String getTargetAssigneeId() {
         return targetAssigneeId;
     }
 
-    private String getMotivation() {
+    public String getMotivation() {
         return motivation;
     }
 
-    private Status getStatus() {
+    public Status getStatus() {
         return status;
     }
 
@@ -132,35 +132,35 @@ public class ClinicalRequest {
     }
 
 
-    private void setId(String id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    private void setType(Type type) {
+    public void setType(Type type) {
         this.type = type;
     }
 
-    private void setPlanId(String planId) {
+    public void setPlanId(String planId) {
         this.planId = planId;
     }
 
-    private void setSessionId(String sessionId) {
+    public void setSessionId(String sessionId) {
         this.sessionId = sessionId;
     }
 
-    private void setRequesterId(String requesterId) {
+    public void setRequesterId(String requesterId) {
         this.requesterId = requesterId;
     }
 
-    private void setTargetAssigneeId(String targetAssigneeId) {
+    public void setTargetAssigneeId(String targetAssigneeId) {
         this.targetAssigneeId = targetAssigneeId;
     }
 
-    private void setMotivation(String motivation) {
+    public void setMotivation(String motivation) {
         this.motivation = motivation;
     }
 
-    private void setStatus(Status status) {
+    public void setStatus(Status status) {
         this.status = status;
     }
 

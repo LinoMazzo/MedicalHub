@@ -8,7 +8,7 @@
 ### Storico delle Versioni
 | Versione | Data | Autori | Descrizione delle modifiche |
 | :--- | :--- | :--- | :--- |
-| **1.0.0** | 25/12/2026 | Franchini Mattia | Prima stesura base: test di unità JUnit 5 sul modulo `MED_core` |
+| **1.0.0** | 25/12/2026 | Franchini Mattia | Prima stesura base: alcuni test di unità JUnit 5 sul modulo `MED_core` |
 
 ---
 

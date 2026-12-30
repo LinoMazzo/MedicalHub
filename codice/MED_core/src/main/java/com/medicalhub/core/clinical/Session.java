@@ -237,6 +237,15 @@ public class Session {
     }
 
     public void setStatus(Status status) { this.status = status; }
+    
+    public LocalDateTime getEndTime() {
+        return startTime.plusMinutes(durationMinutes);
+    }
+    
+    public boolean overlaps(LocalDateTime otherStart, int otherDurationMinutes) {
+        LocalDateTime otherEnd = otherStart.plusMinutes(otherDurationMinutes);
+        return startTime.isBefore(otherEnd) && otherStart.isBefore(getEndTime());
+    }
 
 // ----------- << class.extras@KHgv7BZpQHmbPlDFvSkosg== >>
 // ----------- >>

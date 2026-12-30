@@ -1,10 +1,10 @@
 package com.medicalhub.gui.view;
 
-import com.medicalhub.core.model.identity.Persona;
-import com.medicalhub.core.model.identity.Role;
-import com.medicalhub.core.model.operations.ClinicalAlert;
-import com.medicalhub.core.model.operations.ClinicalRequest;
-import com.medicalhub.core.model.operations.SessionPackage;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.identity.Role;
+import com.medicalhub.core.operations.ClinicalAlert;
+import com.medicalhub.core.operations.ClinicalRequest;
+import com.medicalhub.core.operations.SessionPackage;
 import com.medicalhub.core.service.BookingService;
 import com.medicalhub.core.service.PlanService;
 import com.medicalhub.gui.ServiceLocator;

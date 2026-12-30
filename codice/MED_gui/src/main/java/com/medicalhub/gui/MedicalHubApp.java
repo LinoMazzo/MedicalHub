@@ -98,4 +98,5 @@ public class MedicalHubApp {
         server.start();
         System.out.println("MedicalHub Vaadin GUI avviata su http://localhost:" + port);
         server.join();
+    }
 }

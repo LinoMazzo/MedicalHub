@@ -1,10 +1,10 @@
 package com.medicalhub.gui.view;
-import com.medicalhub.core.model.clinical.Certificate;
-import com.medicalhub.core.model.clinical.PlanStatus;
-import com.medicalhub.core.model.clinical.RehabPlan;
-import com.medicalhub.core.model.identity.Persona;
-import com.medicalhub.core.model.identity.Role;
-import com.medicalhub.core.model.operations.ClinicalRequest;
+import com.medicalhub.core.clinical.Certificate;
+import com.medicalhub.core.clinical.PlanStatus;
+import com.medicalhub.core.clinical.RehabPlan;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.identity.Role;
+import com.medicalhub.core.operations.ClinicalRequest;
 import com.medicalhub.core.service.PlanService;
 import com.medicalhub.gui.ServiceLocator;
 import com.vaadin.flow.component.button.Button;
@@ -24,7 +24,8 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.StreamResource;
-import java.io.ByteArr
+import java.io.ByteArrayInputStream;
+import java.util.Map;
 
 
 @Route(value = "plans", layout = MainLayout.class)

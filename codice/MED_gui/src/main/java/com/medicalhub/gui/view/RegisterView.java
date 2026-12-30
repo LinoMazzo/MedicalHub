@@ -1,6 +1,6 @@
 package com.medicalhub.gui.view;
-import com.medicalhub.core.model.identity.Persona;
-import com.medicalhub.core.model.identity.Role;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.identity.Role;
 import com.medicalhub.gui.ServiceLocator;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;

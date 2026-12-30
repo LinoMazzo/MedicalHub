@@ -1,9 +1,9 @@
 package com.medicalhub.gui.view;
-import com.medicalhub.core.model.clinical.HomeExercise;
-import com.medicalhub.core.model.clinical.Questionnaire;
-import com.medicalhub.core.model.clinical.RehabPlan;
-import com.medicalhub.core.model.identity.Persona;
-import com.medicalhub.core.model.identity.Role;
+import com.medicalhub.core.clinical.HomeExercise;
+import com.medicalhub.core.clinical.Questionnaire;
+import com.medicalhub.core.clinical.RehabPlan;
+import com.medicalhub.core.identity.Persona;
+import com.medicalhub.core.identity.Role;
 import com.medicalhub.gui.ServiceLocator;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -23,13 +23,13 @@ import com.vaadin.flow.router.Route;
 @Route(value = "exercises", layout = MainLayout.class)
 @PageTitle("Esercizi e Questionari | MedicalHub")
 
-public class ExerciseView extends VerticalLayout{
+public class ExercisesView extends VerticalLayout{
 	private static final long serialVersionUID = 1L;
     private final Grid<HomeExercise> exerciseGrid = new Grid<>(HomeExercise.class, false);
     private final Grid<Questionnaire> questionnaireGrid = new Grid<>(Questionnaire.class, false);
     private final Persona actor = ServiceLocator.getCurrentUser().orElse(null);
 
-    public ExercisesView() {
+    public void ExercisesView() {
         setPadding(true);
         setSpacing(true);
         if (actor == null) return;

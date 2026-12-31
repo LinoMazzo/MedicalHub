@@ -1,6 +1,7 @@
 package com.medicalhub.core;
 
 import com.medicalhub.core.exception.ResourceConflictException;
+import com.medicalhub.core.service.ClinicalMonitoringService;
 import com.medicalhub.core.clinical.HomeExercise;
 import com.medicalhub.core.clinical.RehabPlan;
 import com.medicalhub.core.clinical.Session;
@@ -50,6 +51,7 @@ class BookingAndPackagesTest {
 
         PlanService ps = new PlanService(repo, docN, patN);
         BookingService bs = new BookingService(repo, docN, patN);
+        ClinicalMonitoringService ms = new ClinicalMonitoringService(repo, docN, patN, ps);
 
         RehabPlan plan = ps.createDraftPlan(doc, pat.getId(), doc.getId(), "Spalla", "Diag", "Spalla", "Destra", 80, 5, 60, 8);
         assertEquals(8, plan.getTotalPlannedSessions());
@@ -92,8 +94,8 @@ class BookingAndPackagesTest {
         assertEquals(0, bs.listExercisesForActor(pat).size());
 
         // Richiesta DELETE_SESSION approvata annulla la seduta
-        ClinicalRequest req = ps.createRequest(pat, ClinicalRequest.Type.DELETE_SESSION, plan.getId(), s.getId(), "Imprevisto");
-        ps.decideRequest(physio, req.getId(), true, LocalDateTime.of(2026, 6, 15, 8, 0));
+        ClinicalRequest req = ms.createRequest(pat, ClinicalRequest.Type.DELETE_SESSION, plan.getId(), s.getId(), "Imprevisto");
+        ms.decideRequest(physio, req.getId(), true, LocalDateTime.of(2026, 6, 15, 8, 0));
         assertEquals(Session.Status.CANCELLED, repo.findSessionById(s.getId()).orElseThrow().getStatus());
     }
 }

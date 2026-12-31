@@ -524,6 +524,7 @@ flowchart TB
     subgraph MED_gui
         GUI["com.medicalhub.gui"]
         GUI_VIEW["com.medicalhub.gui.view"]
+        GUI_SESS["com.medicalhub.gui.session"]
     end
 
     subgraph MED_database
@@ -542,18 +543,17 @@ flowchart TB
         CORE_OP["com.medicalhub.core.operations"]
     end
 
-    %% Dipendenze interne MED_gui («use»)
     GUI -. "«use»" .-> GUI_VIEW
-    GUI_VIEW -. "«use»" .-> GUI
+    GUI -. "«use»" .-> GUI_SESS
+    GUI_VIEW -. "«use»" .-> GUI_SESS
 
-    %% Dipendenze MED_gui -> MED_database e MED_core («import»)
-    GUI -. "«import»" .-> DB_DAO
-    GUI -. "«import»" .-> DB_CONN
-    GUI -. "«import»" .-> CORE_SRV
-    GUI -. "«import»" .-> CORE_REPO
-    GUI -. "«import»" .-> CORE_OBS
-    GUI -. "«import»" .-> CORE_CL
-    GUI -. "«import»" .-> CORE_ID
+    GUI_SESS -. "«import»" .-> DB_DAO
+    GUI_SESS -. "«import»" .-> DB_CONN
+    GUI_SESS -. "«import»" .-> CORE_SRV
+    GUI_SESS -. "«import»" .-> CORE_REPO
+    GUI_SESS -. "«import»" .-> CORE_OBS
+    GUI_SESS -. "«import»" .-> CORE_CL
+    GUI_SESS -. "«import»" .-> CORE_ID
     GUI_VIEW -. "«import»" .-> CORE_SRV
     GUI_VIEW -. "«import»" .-> CORE_REPO
     GUI_VIEW -. "«import»" .-> CORE_EXC
@@ -561,7 +561,6 @@ flowchart TB
     GUI_VIEW -. "«import»" .-> CORE_CL
     GUI_VIEW -. "«import»" .-> CORE_OP
 
-    %% Dipendenze interne MED_database («use») e verso MED_core («import»)
     DB_DAO -. "«use»" .-> DB_CONN
     DB_DAO -. "«import»" .-> CORE_REPO
     DB_DAO -. "«import»" .-> CORE_ID
@@ -573,7 +572,6 @@ flowchart TB
     DB_CONN -. "«import»" .-> CORE_CL
     DB_CONN -. "«import»" .-> CORE_OP
 
-    %% Dipendenze interne MED_core («use» — tutte le frecce viste in StanIDE!)
     CORE_SRV -. "«use»" .-> CORE_REPO
     CORE_SRV -. "«use»" .-> CORE_STATE
     CORE_SRV -. "«use»" .-> CORE_OBS

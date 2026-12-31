@@ -513,6 +513,81 @@ sequenceDiagram
 ```
 
 ---
+### 2.4 Package Diagram
+
+Il **Package Diagram** mostra l'organizzazione dei package nei tre moduli Maven (`MED_gui`, `MED_database`, `MED_core`) e le relative dipendenze (`«import»` tra moduli diversi, `«use»` tra package interni allo stesso modulo).
+
+Come verificato tramite analisi statica con **StanIDE**, l'architettura **non presenta dipendenze cicliche** né tra i tre moduli Maven (`MED_gui` → `MED_database` → `MED_core`) né all'interno di `MED_core` e `MED_database` (`0` cicli), mantenendo il nucleo applicativo completamente disaccoppiato dalla persistenza e dalla presentazione. L'unica dipendenza bidirezionale presente è interna a `MED_gui` tra `com.medicalhub.gui` e `com.medicalhub.gui.view` (legata al bootstrap delle rotte e all'accesso a `ServiceLocator`), segnalata come candidato di refactoring nel Documento 6.
+
+```mermaid
+flowchart TB
+    subgraph MED_gui
+        GUI["com.medicalhub.gui"]
+        GUI_VIEW["com.medicalhub.gui.view"]
+    end
+
+    subgraph MED_database
+        DB_DAO["com.medicalhub.database.dao"]
+        DB_CONN["com.medicalhub.database.connection"]
+    end
+
+    subgraph MED_core
+        CORE_SRV["com.medicalhub.core.service"]
+        CORE_REPO["com.medicalhub.core.repository"]
+        CORE_STATE["com.medicalhub.core.state"]
+        CORE_OBS["com.medicalhub.core.observer"]
+        CORE_EXC["com.medicalhub.core.exception"]
+        CORE_ID["com.medicalhub.core.identity"]
+        CORE_CL["com.medicalhub.core.clinical"]
+        CORE_OP["com.medicalhub.core.operations"]
+    end
+
+    %% Dipendenze interne MED_gui («use»)
+    GUI -. "«use»" .-> GUI_VIEW
+    GUI_VIEW -. "«use»" .-> GUI
+
+    %% Dipendenze MED_gui -> MED_database e MED_core («import»)
+    GUI -. "«import»" .-> DB_DAO
+    GUI -. "«import»" .-> DB_CONN
+    GUI -. "«import»" .-> CORE_SRV
+    GUI -. "«import»" .-> CORE_REPO
+    GUI -. "«import»" .-> CORE_OBS
+    GUI -. "«import»" .-> CORE_CL
+    GUI -. "«import»" .-> CORE_ID
+    GUI_VIEW -. "«import»" .-> CORE_SRV
+    GUI_VIEW -. "«import»" .-> CORE_REPO
+    GUI_VIEW -. "«import»" .-> CORE_EXC
+    GUI_VIEW -. "«import»" .-> CORE_ID
+    GUI_VIEW -. "«import»" .-> CORE_CL
+    GUI_VIEW -. "«import»" .-> CORE_OP
+
+    %% Dipendenze interne MED_database («use») e verso MED_core («import»)
+    DB_DAO -. "«use»" .-> DB_CONN
+    DB_DAO -. "«import»" .-> CORE_REPO
+    DB_DAO -. "«import»" .-> CORE_ID
+    DB_DAO -. "«import»" .-> CORE_CL
+    DB_DAO -. "«import»" .-> CORE_OP
+    DB_CONN -. "«import»" .-> CORE_REPO
+    DB_CONN -. "«import»" .-> CORE_SRV
+    DB_CONN -. "«import»" .-> CORE_ID
+    DB_CONN -. "«import»" .-> CORE_CL
+    DB_CONN -. "«import»" .-> CORE_OP
+
+    %% Dipendenze interne MED_core («use» — tutte le frecce viste in StanIDE!)
+    CORE_SRV -. "«use»" .-> CORE_REPO
+    CORE_SRV -. "«use»" .-> CORE_STATE
+    CORE_SRV -. "«use»" .-> CORE_OBS
+    CORE_SRV -. "«use»" .-> CORE_EXC
+    CORE_SRV -. "«use»" .-> CORE_ID
+    CORE_SRV -. "«use»" .-> CORE_CL
+    CORE_SRV -. "«use»" .-> CORE_OP
+    CORE_REPO -. "«use»" .-> CORE_ID
+    CORE_REPO -. "«use»" .-> CORE_CL
+    CORE_REPO -. "«use»" .-> CORE_OP
+    CORE_STATE -. "«use»" .-> CORE_CL
+    CORE_STATE -. "«use»" .-> CORE_EXC
+```
+
 
 ## 3 Software Architecture
 

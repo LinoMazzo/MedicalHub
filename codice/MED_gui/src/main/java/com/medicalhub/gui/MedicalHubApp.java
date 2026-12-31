@@ -1,4 +1,5 @@
 package com.medicalhub.gui;
+import com.medicalhub.gui.session.ServiceLocator;
 import com.medicalhub.gui.view.AgendaView;
 import com.medicalhub.gui.view.DashboardView;
 import com.medicalhub.gui.view.DatabaseInspectorView;

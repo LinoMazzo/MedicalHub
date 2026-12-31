@@ -5,7 +5,7 @@ import com.medicalhub.core.identity.Persona;
 import com.medicalhub.core.identity.Role;
 import com.medicalhub.core.operations.ClinicalRequest;
 import com.medicalhub.core.service.PlanService;
-import com.medicalhub.gui.ServiceLocator;
+import com.medicalhub.gui.session.ServiceLocator;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.ComboBox;

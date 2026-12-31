@@ -1,7 +1,7 @@
 package com.medicalhub.gui.view;
 import com.medicalhub.core.identity.Persona;
 import com.medicalhub.core.repository.MedicalHubRepository;
-import com.medicalhub.gui.ServiceLocator;
+import com.medicalhub.gui.session.ServiceLocator;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H2;

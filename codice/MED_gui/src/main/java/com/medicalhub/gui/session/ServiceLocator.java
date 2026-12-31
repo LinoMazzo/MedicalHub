@@ -1,4 +1,4 @@
-package com.medicalhub.gui;
+package com.medicalhub.gui.session;
 
 import com.lowagie.text.Document;
 import com.lowagie.text.Paragraph;

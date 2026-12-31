@@ -1,7 +1,7 @@
 package com.medicalhub.gui.view;
 
 import com.medicalhub.core.identity.Persona;
-import com.medicalhub.gui.ServiceLocator;
+import com.medicalhub.gui.session.ServiceLocator;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;

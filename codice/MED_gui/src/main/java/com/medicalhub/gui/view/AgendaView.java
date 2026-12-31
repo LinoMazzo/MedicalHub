@@ -175,7 +175,7 @@ public class AgendaView extends VerticalLayout{
             if (actor.getRole() == Role.PATIENT) {
                 actions.add(new Button("Chiedi annullamento", e -> {
                     try {
-                        ServiceLocator.getInstance().getPlanService().createRequest(
+                        ServiceLocator.getInstance().getMonitoringService().createRequest(
                                 actor, ClinicalRequest.Type.DELETE_SESSION, s.getPlanId(), s.getId(),
                                 "Richiesta annullamento paziente");
                         Notification.show("Richiesta inviata al fisioterapista.");

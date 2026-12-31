@@ -93,10 +93,10 @@ import java.time.LocalDateTime;
         if (canDecide) {
             PlanService ps = ServiceLocator.getInstance().getPlanService();
             box.add(new Button("Approva", e -> {
-                ps.decideRequest(actor, req.getId(), true, LocalDateTime.now());
+            	ServiceLocator.getInstance().getMonitoringService().decideRequest(actor, req.getId(), true, LocalDateTime.now());
                 refresh();
             }), new Button("Rifiuta", e -> {
-                ps.decideRequest(actor, req.getId(), false, LocalDateTime.now());
+            	ServiceLocator.getInstance().getMonitoringService().decideRequest(actor, req.getId(), false, LocalDateTime.now());
                 refresh();
             }));
         }
@@ -104,7 +104,7 @@ import java.time.LocalDateTime;
     }
 
     private void resolveAlert(ClinicalAlert alert, ClinicalAlert.Outcome outcome) {
-        ServiceLocator.getInstance().getPlanService().resolveAlert(actor, alert.getId(), outcome);
+        ServiceLocator.getInstance().getMonitoringService().resolveAlert(actor, alert.getId(), outcome);
         refresh();
     }
 
@@ -132,8 +132,8 @@ import java.time.LocalDateTime;
     private void refresh() {
         PlanService ps = ServiceLocator.getInstance().getPlanService();
         BookingService bs = ServiceLocator.getInstance().getBookingService();
-        requestGrid.setItems(ps.listRequestsForActor(actor));
-        alertGrid.setItems(ps.listAlertsForActor(actor));
+        requestGrid.setItems(ServiceLocator.getInstance().getMonitoringService().listRequestsForActor(actor));
+        alertGrid.setItems(ServiceLocator.getInstance().getMonitoringService().listAlertsForActor(actor));
         pkgGrid.setItems(bs.listPackagesForActor(actor));
     }
 }

@@ -119,7 +119,7 @@ public class ExercisesView extends VerticalLayout{
         Button sendBtn = new Button("Invia questionario", e -> {
             try {
                 if (planSelect.getValue() == null) throw new IllegalArgumentException("Selezionare un piano.");
-                ServiceLocator.getInstance().getPlanService().submitQuestionnaire(
+                ServiceLocator.getInstance().getMonitoringService().submitQuestionnaire(
                         actor, planSelect.getValue().getId(), pain.getValue(), mobility.getValue(), notes.getValue());
                 refresh();
                 Notification.show(pain.getValue() >= 7
@@ -138,6 +138,6 @@ public class ExercisesView extends VerticalLayout{
 
     private void refresh() {
         exerciseGrid.setItems(ServiceLocator.getInstance().getBookingService().listExercisesForActor(actor));
-        questionnaireGrid.setItems(ServiceLocator.getInstance().getPlanService().listQuestionnairesForActor(actor));
+        questionnaireGrid.setItems(ServiceLocator.getInstance().getMonitoringService().listQuestionnairesForActor(actor));
     }
 }

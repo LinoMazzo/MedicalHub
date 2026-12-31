@@ -11,6 +11,7 @@ import com.medicalhub.core.observer.PatientReminderNotifier;
 import com.medicalhub.core.repository.MedicalHubRepository;
 import com.medicalhub.core.service.AuthService;
 import com.medicalhub.core.service.BookingService;
+import com.medicalhub.core.service.ClinicalMonitoringService;
 import com.medicalhub.core.service.PlanService;
 import com.medicalhub.database.connection.DatabaseConnection;
 import com.medicalhub.database.connection.SchemaInitializer;
@@ -25,6 +26,7 @@ import java.util.Optional;
 public final class ServiceLocator {
     private static final String SESSION_USER_KEY = "medicalhub.currentUser";
     private static ServiceLocator instance;
+    private final ClinicalMonitoringService monitoringService;
 
     private final MedicalHubRepository repository;
     private final DoctorAlertNotifier doctorNotifier;
@@ -44,6 +46,7 @@ public final class ServiceLocator {
 
         this.authService = new AuthService(repository);
         this.planService = new PlanService(repository, doctorNotifier, patientNotifier);
+        this.monitoringService = new ClinicalMonitoringService(repository, doctorNotifier, patientNotifier, planService);
         this.bookingService = new BookingService(repository, doctorNotifier, patientNotifier);
     }
 
@@ -104,4 +107,6 @@ public final class ServiceLocator {
         doc.close();
         return out.toByteArray();
     }
+    
+    public ClinicalMonitoringService getMonitoringService() { return monitoringService; }
 }

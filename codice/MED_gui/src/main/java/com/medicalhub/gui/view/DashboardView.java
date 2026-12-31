@@ -51,7 +51,7 @@ public class DashboardView extends VerticalLayout{
 
         if (actor.getRole() == Role.SECRETARY || actor.getRole() == Role.ADMIN) {
             Button triggerBtn = new Button("Invia promemoria visite 24h, NRS e piani fermi", e -> {
-                int sent = ServiceLocator.getInstance().getPlanService().triggerReminders(LocalDateTime.now());
+                int sent = ServiceLocator.getInstance().getMonitoringService().triggerReminders(LocalDateTime.now());
                 notifGrid.setItems(ServiceLocator.getInstance().getRepository().findNotificationsByRecipient(actor.getId()));
                 Notification.show("Inviate " + sent + " notifiche automatiche.");
             });

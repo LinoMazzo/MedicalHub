@@ -1,5 +1,4 @@
 package com.medicalhub.gui.view;
-import com.medicalhub.core.clinical.Certificate;
 import com.medicalhub.core.clinical.PlanStatus;
 import com.medicalhub.core.clinical.RehabPlan;
 import com.medicalhub.core.identity.Persona;
@@ -120,11 +119,11 @@ public class PlansView extends VerticalLayout{
 
         if (actor.getRole() == Role.PATIENT && plan.getStatus() != PlanStatus.CLEARED) {
             actions.add(new Button("Chiedi cancellazione", e -> runAndRefresh(() ->
-                    ps.createRequest(actor, ClinicalRequest.Type.DELETE_PLAN, plan.getId(), null, "Richiesta paziente"))));
+            ServiceLocator.getInstance().getMonitoringService().createRequest(actor, ClinicalRequest.Type.DELETE_PLAN, plan.getId(), null, "Richiesta paziente"))));
         }
         if (actor.getRole() == Role.PHYSIO) {
             actions.add(new Button("Proponi modifica", e -> runAndRefresh(() ->
-                    ps.createRequest(actor, ClinicalRequest.Type.MODIFY_PLAN, plan.getId(), null, "Proposta aggiornamento protocollo"))));
+            ServiceLocator.getInstance().getMonitoringService().createRequest(actor, ClinicalRequest.Type.MODIFY_PLAN, plan.getId(), null, "Proposta aggiornamento protocollo"))));
         }
 
         if (actor.canViewCertificate(plan.getStatus() == PlanStatus.CLEARED)) {

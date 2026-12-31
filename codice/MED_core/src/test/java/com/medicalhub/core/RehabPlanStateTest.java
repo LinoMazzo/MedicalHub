@@ -1,6 +1,7 @@
 package com.medicalhub.core;
 
 import com.medicalhub.core.exception.InvalidPlanStateException;
+import com.medicalhub.core.service.ClinicalMonitoringService;
 import com.medicalhub.core.clinical.Certificate;
 import com.medicalhub.core.clinical.PlanStatus;
 import com.medicalhub.core.clinical.RehabPlan;
@@ -43,6 +44,7 @@ class RehabPlanStateTest {
 
         PlanService planService = new PlanService(repo, docN, patN);
         BookingService bookingService = new BookingService(repo, docN, patN);
+        ClinicalMonitoringService ms = new ClinicalMonitoringService(repo, docN, patN, planService);
 
         RehabPlan plan = planService.createDraftPlan(doc, pat.getId(), doc.getId(), "Post-Op LCA",
                 "LCA destro", "Ginocchio", "Destro", 65.0, 6, 45.0, 12);
@@ -58,7 +60,7 @@ class RehabPlanStateTest {
         // Scheduler segnala piano fermo dopo 14 giorni senza sedute recenti
         plan.setStateUpdatedAt(LocalDateTime.now().minusDays(20));
         repo.savePlan(plan);
-        int sent = planService.triggerReminders(LocalDateTime.now());
+        int sent = ms.triggerReminders(LocalDateTime.now());
         assertTrue(sent >= 2);
         assertTrue(repo.findNotificationsByRecipient(doc.getId()).stream().anyMatch(n -> n.contains("PIANO_FERMO")));
 
@@ -66,12 +68,12 @@ class RehabPlanStateTest {
         assertEquals(92.0, lsi);
 
         // Paziente invia questionario NRS alto -> alert automatico al Medico
-        planService.submitQuestionnaire(pat, plan.getId(), 8, 5, "Dolore acuto");
+        ms.submitQuestionnaire(pat, plan.getId(), 8, 5, "Dolore acuto");
         assertEquals(1, repo.findAlertsByDoctor(doc.getId()).size());
 
         // Paziente non può inviare MODIFY_PLAN
         assertThrows(IllegalStateException.class,
-                () -> planService.createRequest(pat, ClinicalRequest.Type.MODIFY_PLAN, plan.getId(), null, "Cambio"));
+                () -> ms.createRequest(pat, ClinicalRequest.Type.MODIFY_PLAN, plan.getId(), null, "Cambio"));
 
         Certificate cert = planService.completeAndIssueClearance(doc, plan.getId(),
                 Map.of("ROM_FLESSIONE", 135.0, "DOLORE_NRS", 1.0, "LSI_QUADRICIPITE", lsi));

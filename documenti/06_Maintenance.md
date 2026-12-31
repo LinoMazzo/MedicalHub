@@ -9,6 +9,7 @@
 | Versione | Data | Autori | Descrizione delle modifiche |
 | :--- | :--- | :--- | :--- |
 | **1.0.0** | 31/12/2026 | Franchini Mattia | Inizializzazione Documento 6, analisi statica StanIDE e refactoring REF-01 (eliminazione ciclo in `MED_gui`) |
+| **1.0.1** | 31/12/2026 | Franchini Mattia | Risoluzione metriche PlanService |
 
 ---
 
@@ -70,6 +71,54 @@ Rieseguendo l'analisi con **StanIDE**, tutte le frecce rosse di ciclo sono scomp
 > **Screenshot StanIDE — Dopo il Refactoring:**  
 > ![StanIDE MED_gui Dopo il Refactoring](images/maintenance/GuiCycleResolved.png)
 
+### REF-02 — Scomposizione di `PlanService` e riduzione della complessità ciclomatica (`Extract Class` & `Extract Method`)
+
+* **Categoria:** Manutenzione Perfettiva — *Complessità, Coesione & Manutenibilità* (`REQ-NF-08`)
+* **Strumento di rilevazione:** **StanIDE** (vista `Violations`)
+
+#### Problema rilevato (Prima del Refactoring)
+Durante l'analisi statica con **StanIDE** sul modulo `MED_core`, la classe `PlanService` risultava l'unico artefatto del progetto a generare violazioni critiche e di attenzione nella vista `Violations`:
+
+| Artefatto | Metrica | Valore (Prima) | Stato StanIDE |
+| :--- | :--- | :---: | :---: |
+| `PlanService` | **ELOC** (*Estimated Lines of Code*) | `475` | ❌ Critico (rosso) |
+| `PlanService` | **Fat** (*complessità strutturale interna*) | `73` | ⚠️ Warning (giallo) |
+| `PlanService` | **WMC** (*Weighted Methods per Class*) | `113` | ⚠️ Warning (giallo) |
+| `PlanService` | **RFC** (*Response For a Class*) | `119` | ⚠️ Warning (giallo) |
+| `PlanService.decideRequest(...)` | **CC** (*Complessità Ciclomatica di McCabe*) | `15` | ⚠️ Warning (giallo, > 10 `REQ-NF-08`) |
+
+**Causa:** `PlanService` accentrava due responsabilità differenti — la gestione del ciclo di vita del piano riabilitativo (fasi, criteri di uscita, LSI, certificato) e il monitoraggio clinico/operativo (questionari NRS, richieste tra ruoli, gestione alert e scheduler promemoria) — violando parzialmente il *Single Responsibility Principle* (SRP). Inoltre il metodo `decideRequest(...)` concentrava validazione dei permessi per ruolo ed esecuzione degli effetti approvati in un unico blocco decisionale con $V(G) = 15$.
+
+> **Screenshot StanIDE — Prima del Refactoring:**  
+>
+> ![StanIDE PlanService Violations Prima](./images/maintenance/PlanServiceViolationsPrima.png)
+
+#### Interventi di Refactoring Applicati
+
+1. **Extract Class (`PlanService` → `PlanService` + `ClinicalMonitoringService`):**
+   * Creata la nuova classe di servizio **`ClinicalMonitoringService`** nel package `com.medicalhub.core.service`, mantenendo una dipendenza unidirezionale verso `PlanService` (per l'eventuale sospensione piano da alert, senza introdurre cicli).
+   * Spostati in `ClinicalMonitoringService` gli 8 metodi dedicati al monitoraggio e alle comunicazioni cliniche: `submitQuestionnaire`, `createRequest`, `decideRequest`, `resolveAlert`, `triggerReminders`, `listQuestionnairesForActor`, `listRequestsForActor`, `listAlertsForActor`.
+   * Aggiornati `ServiceLocator` (`com.medicalhub.gui.session`), le viste coinvolte di `MED_gui` (`DashboardView`, `PlansView`, `AgendaView`, `ExercisesView`, `OperationsView`) e i test JUnit.
+
+2. **Extract Method (`decideRequest` e `triggerReminders`):**
+   * Scomposto `decideRequest(...)` estraendo i metodi ausiliari privati `validateDecisionPermissions(...)` e `applyApprovedRequestEffect(...)` (sfruttando `hasRole(...)` per coerenza con il multi-ruolo *Player-Role*).
+   * Scomposto `triggerReminders(...)` estraendo `notifyUpcomingSessions(...)` e `isPlanStalled(...)`.
+
+#### Risultato ottenuto (Dopo il Refactoring)
+* La complessità ciclomatica di McCabe (`CC`) risulta ampiamente sotto la soglia `REQ-NF-08` ($\le 10$) su tutti i metodi estratti:
+  * `ClinicalMonitoringService.decideRequest(...)`: **$V(G) = 4$** (da `15` a `4`)
+  * `validateDecisionPermissions(...)`: **$V(G) = 7$**
+  * `applyApprovedRequestEffect(...)`: **$V(G) = 4$**
+* Le metriche di dimensione, complessità e coesione su `PlanService` risultano drasticamente ridotte (**ELOC -41%**, **Fat -23%**, **WMC -50%**, **RFC -34%**) e la nuova classe `ClinicalMonitoringService` presenta valori equilibrati, con **coesione massima (`LCOM = 0`)** su entrambi i servizi:
+
+| Artefatto | ELOC (Dopo) | Fat (Dopo) | WMC (Dopo) | RFC (Dopo) | LCOM | Max CC | Stato StanIDE |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `PlanService` *(prima: 475 / 73 / 113 / 119)* | `281` | `56` | `56` | `78` | `0` | `≤ 10` | ✅ Sotto soglia |
+| `ClinicalMonitoringService` *(nuova classe)* | `228` | `30` | `65` | `66` | `0` | `7` | ✅ Sotto soglia |
+
+> **Screenshot StanIDE — Dopo il Refactoring:**  
+>
+> ![StanIDE PlanService Violations Dopo](./images/maintenance/PlanServiceViolationsDopo.png)
 ---
 
 ## 6.4 Ulteriori Interventi di Manutenzione *(Sezione in aggiornamento)*
